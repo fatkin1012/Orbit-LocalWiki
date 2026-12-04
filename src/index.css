@@ -608,6 +608,18 @@ textarea {
 }
 
 /* multi-image thumbnail row inside task card */
+
+.field.images .images-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.field.images .images-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
 .field.images .image-row {
   display: flex;
   gap: 8px;
@@ -655,4 +667,92 @@ textarea {
   button.ghost {
     width: auto;
   }
+}
+
+/* Search match highlighting */
+mark.search-hit {
+  background: #fde68a;
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.notes-readonly {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 72px;
+  max-height: 280px;
+  overflow: auto;
+  line-height: 1.5;
+}
+
+.notes-readonly-tall {
+  min-height: 140px;
+}
+
+/* Delete confirmation dialog */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 10000;
+}
+
+.confirm-dialog {
+  width: min(420px, 92vw);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(2, 16, 40, 0.35);
+  padding: 20px;
+}
+
+.confirm-dialog h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.confirm-dialog p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.confirm-thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  margin: 12px auto 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.confirm-actions .danger {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+.confirm-actions .danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
 }

@@ -145,6 +145,7 @@ const App = ({ context }: Props) => {
             </div>
           </div>
           <TaskList
+            query={query.trim()}
             tasks={useMemo(() => {
               const q = query.trim().toLowerCase();
               if (!q) return tasks;

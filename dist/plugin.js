@@ -1,423 +1,508 @@
-import l, { useState as D, useRef as H, useMemo as ze, useEffect as G, useCallback as be } from "react";
-import { createRoot as wt } from "react-dom/client";
-const bt = ({ onSubmit: a }) => {
-  const [e, t] = D(""), [r, n] = D(""), [s, i] = D(""), [o, u] = D(""), [d, v] = D([]), A = (b) => new Promise((O, Z) => {
+import o, { useState as Z, useRef as q, useEffect as H, useMemo as Ue, useCallback as _e } from "react";
+import { createRoot as _t } from "react-dom/client";
+const Et = ({ onSubmit: r }) => {
+  const [e, t] = Z(""), [a, n] = Z(""), [s, i] = Z(""), [l, u] = Z(""), [d, y] = Z([]), R = (h) => new Promise((_, T) => {
     const $ = new FileReader();
     $.onload = () => {
-      typeof $.result == "string" ? O($.result) : Z(new Error("invalid file result"));
-    }, $.onerror = () => Z(new Error("file read error")), $.readAsDataURL(b);
-  }), f = async (b) => {
+      typeof $.result == "string" ? _($.result) : T(new Error("invalid file result"));
+    }, $.onerror = () => T(new Error("file read error")), $.readAsDataURL(h);
+  }), j = async (h) => {
     try {
-      const O = b.clipboardData?.items;
-      if (!O) return;
-      const Z = [];
-      for (let U = 0; U < O.length; U++) {
-        const k = O[U];
-        if (k.kind === "file" && k.type.startsWith("image/")) {
-          const S = k.getAsFile();
-          S && Z.push(S);
+      const _ = h.clipboardData?.items;
+      if (!_) return;
+      const T = [];
+      for (let D = 0; D < _.length; D++) {
+        const I = _[D];
+        if (I.kind === "file" && I.type.startsWith("image/")) {
+          const A = I.getAsFile();
+          A && T.push(A);
         }
       }
-      if (!Z.length) return;
-      b.preventDefault();
-      const $ = await Promise.all(Z.map((U) => A(U)));
-      v((U) => [...U, ...$]);
-    } catch (O) {
-      console.error("failed to paste image", O);
+      if (!T.length) return;
+      h.preventDefault();
+      const $ = await Promise.all(T.map((D) => R(D)));
+      y((D) => [...D, ...$]);
+    } catch (_) {
+      console.error("failed to paste image", _);
     }
-  }, y = H(0), [C, I] = D(!1), j = (b) => {
-    b.preventDefault(), y.current++, I(!0);
-  }, F = (b) => {
-    b.preventDefault(), y.current--, y.current <= 0 && (y.current = 0, I(!1));
-  }, M = async (b) => {
-    b.preventDefault(), I(!1), y.current = 0;
-    const O = Array.from(b.dataTransfer.files).filter((Z) => Z.type.startsWith("image/"));
-    if (O.length)
+  }, M = q(0), [B, G] = Z(!1), Q = (h) => {
+    h.preventDefault(), M.current++, G(!0);
+  }, J = (h) => {
+    h.preventDefault(), M.current--, M.current <= 0 && (M.current = 0, G(!1));
+  }, m = async (h) => {
+    h.preventDefault(), G(!1), M.current = 0;
+    const _ = Array.from(h.dataTransfer.files).filter((T) => T.type.startsWith("image/"));
+    if (_.length)
       try {
-        const Z = await Promise.all(O.map(($) => A($)));
-        v(($) => [...$, ...Z]);
-      } catch (Z) {
-        console.error("failed to drop images", Z);
+        const T = await Promise.all(_.map(($) => R($)));
+        y(($) => [...$, ...T]);
+      } catch (T) {
+        console.error("failed to drop images", T);
       }
-  }, Q = (b) => v((O) => O.filter((Z, $) => $ !== b)), X = (b) => {
-    b.preventDefault();
-    const O = e.trim();
-    if (!O) return;
-    const Z = r.split(",").map(($) => $.trim()).filter(Boolean);
-    a({
-      title: O,
-      tCodes: Z,
+  }, k = (h) => y((_) => _.filter((T, $) => $ !== h)), C = (h) => {
+    h.preventDefault();
+    const _ = e.trim();
+    if (!_) return;
+    const T = a.split(",").map(($) => $.trim()).filter(Boolean);
+    r({
+      title: _,
+      tCodes: T,
       requirement: s,
-      steps: o,
+      steps: l,
       images: d
-    }), t(""), n(""), i(""), u(""), v([]);
+    }), t(""), n(""), i(""), u(""), y([]);
   };
-  return /* @__PURE__ */ l.createElement("form", { className: "task-form", onSubmit: X }, /* @__PURE__ */ l.createElement("div", { className: "field" }, /* @__PURE__ */ l.createElement("label", null, "Title"), /* @__PURE__ */ l.createElement("input", { value: e, onChange: (b) => t(b.target.value), placeholder: "Entry title" })), /* @__PURE__ */ l.createElement("div", { className: "field" }, /* @__PURE__ */ l.createElement("label", null, "T-Codes / Tag"), /* @__PURE__ */ l.createElement(
+  return /* @__PURE__ */ o.createElement("form", { className: "task-form", onSubmit: C }, /* @__PURE__ */ o.createElement("div", { className: "field" }, /* @__PURE__ */ o.createElement("label", null, "Title"), /* @__PURE__ */ o.createElement("input", { value: e, onChange: (h) => t(h.target.value), placeholder: "Entry title" })), /* @__PURE__ */ o.createElement("div", { className: "field" }, /* @__PURE__ */ o.createElement("label", null, "T-Codes / Tag"), /* @__PURE__ */ o.createElement(
     "input",
     {
-      value: r,
-      onChange: (b) => n(b.target.value),
+      value: a,
+      onChange: (h) => n(h.target.value),
       placeholder: "SE16, MM03"
     }
-  )), /* @__PURE__ */ l.createElement("div", { className: "field" }, /* @__PURE__ */ l.createElement("label", null, "Description"), /* @__PURE__ */ l.createElement("textarea", { value: s, onChange: (b) => i(b.target.value), placeholder: "What are we solving?" })), /* @__PURE__ */ l.createElement("div", { className: "field steps-field" }, /* @__PURE__ */ l.createElement("label", null, "Steps"), /* @__PURE__ */ l.createElement(
+  )), /* @__PURE__ */ o.createElement("div", { className: "field" }, /* @__PURE__ */ o.createElement("label", null, "Description"), /* @__PURE__ */ o.createElement("textarea", { value: s, onChange: (h) => i(h.target.value), placeholder: "What are we solving?" })), /* @__PURE__ */ o.createElement("div", { className: "field steps-field" }, /* @__PURE__ */ o.createElement("label", null, "Steps"), /* @__PURE__ */ o.createElement(
     "textarea",
     {
       className: "steps-input",
-      value: o,
-      onChange: (b) => u(b.target.value),
+      value: l,
+      onChange: (h) => u(h.target.value),
       placeholder: "Step-by-step or reminders"
     }
-  )), /* @__PURE__ */ l.createElement(
+  )), /* @__PURE__ */ o.createElement(
     "div",
     {
-      className: `field attach-field ${C ? "drag-over" : ""}`,
-      onPaste: f,
-      onDragOver: (b) => b.preventDefault(),
-      onDragEnter: j,
-      onDragLeave: F,
-      onDrop: M,
+      className: `field attach-field ${B ? "drag-over" : ""}`,
+      onPaste: j,
+      onDragOver: (h) => h.preventDefault(),
+      onDragEnter: Q,
+      onDragLeave: J,
+      onDrop: m,
       tabIndex: 0
     },
-    /* @__PURE__ */ l.createElement("label", null, "Attach screenshots (optional)"),
-    d && d.length ? /* @__PURE__ */ l.createElement("div", { className: "attach-previews" }, d.map((b, O) => /* @__PURE__ */ l.createElement("div", { className: "attach-preview", key: O }, /* @__PURE__ */ l.createElement("img", { src: b, alt: `attachment-${O}` }), /* @__PURE__ */ l.createElement(
+    /* @__PURE__ */ o.createElement("label", null, "Attach screenshots (optional)"),
+    d && d.length ? /* @__PURE__ */ o.createElement("div", { className: "attach-previews" }, d.map((h, _) => /* @__PURE__ */ o.createElement("div", { className: "attach-preview", key: _ }, /* @__PURE__ */ o.createElement("img", { src: h, alt: `attachment-${_}` }), /* @__PURE__ */ o.createElement(
       "button",
       {
         type: "button",
         className: "remove",
         "aria-label": "Remove image",
-        onClick: (Z) => {
-          Z.stopPropagation(), Q(O);
+        onClick: (T) => {
+          T.stopPropagation(), k(_);
         }
       },
       "−"
-    )))) : /* @__PURE__ */ l.createElement("div", { className: "attach-hint" }, "Drop or paste images here")
-  ), /* @__PURE__ */ l.createElement("div", { className: "actions" }, /* @__PURE__ */ l.createElement("button", { type: "submit" }, "Save entry")));
-}, Ee = ({ tasks: a, onDelete: e, onUpdate: t, onOpenViewer: r }) => {
-  const [n, s] = D(null), [i, o] = D(""), u = (f) => new Promise((y, C) => {
-    const I = new FileReader();
-    I.onload = () => {
-      typeof I.result == "string" ? y(I.result) : C(new Error("invalid file result"));
-    }, I.onerror = () => C(new Error("file read error")), I.readAsDataURL(f);
-  }), d = async (f, y) => {
-    if (!(!y || !y.length))
+    )))) : /* @__PURE__ */ o.createElement("div", { className: "attach-hint" }, "Drop or paste images here")
+  ), /* @__PURE__ */ o.createElement("div", { className: "actions" }, /* @__PURE__ */ o.createElement("button", { type: "submit" }, "Save entry")));
+};
+function Ct(r) {
+  let e = r ? r.parentElement : null;
+  for (; e; ) {
+    if (e instanceof HTMLElement) {
+      const a = window.getComputedStyle(e), n = /(auto|scroll|overlay)/.test(a.overflowY) && e.scrollHeight > e.clientHeight + 1, s = /(auto|scroll|overlay)/.test(a.overflowX) && e.scrollWidth > e.clientWidth + 1;
+      if (n || s)
+        return e;
+    }
+    const t = e.getRootNode();
+    e = t instanceof ShadowRoot ? t.host : e.parentNode;
+  }
+  return null;
+}
+function ft({ className: r, children: e, labelledBy: t, onBackdrop: a }) {
+  const n = q(null);
+  return H(() => {
+    const s = n.current;
+    if (!s) return;
+    const i = Ct(s);
+    if (!i || i === document.documentElement || i === document.body)
+      return;
+    const l = () => {
+      s.style.position = "absolute", s.style.top = `${i.scrollTop}px`, s.style.left = `${i.scrollLeft}px`, s.style.width = `${i.clientWidth}px`, s.style.height = `${i.clientHeight}px`, s.style.right = "auto", s.style.bottom = "auto", s.style.setProperty("--pv-vh", `${i.clientHeight * 0.01}px`);
+    };
+    return l(), i.addEventListener("scroll", l, { passive: !0 }), window.addEventListener("resize", l), () => {
+      i.removeEventListener("scroll", l), window.removeEventListener("resize", l), s.style.removeProperty("--pv-vh");
+    };
+  }, []), /* @__PURE__ */ o.createElement(
+    "div",
+    {
+      ref: n,
+      className: r,
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-labelledby": t,
+      onMouseDown: (s) => {
+        s.target === s.currentTarget && a?.();
+      }
+    },
+    e
+  );
+}
+const Nt = (r) => r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), ge = (r, e) => {
+  const t = e.trim();
+  if (!t || !r) return r;
+  const a = new RegExp(`(${Nt(t)})`, "gi");
+  return r.split(a).map(
+    (n, s) => n.toLowerCase() === t.toLowerCase() ? /* @__PURE__ */ o.createElement("mark", { className: "search-hit", key: `hit-${s}` }, n) : /* @__PURE__ */ o.createElement(o.Fragment, { key: `text-${s}` }, n)
+  );
+}, je = (r) => {
+  if (!r) return [];
+  const e = r.images;
+  return Array.isArray(e) && e.length ? e : r.imageData ? [r.imageData] : [];
+}, Ce = ({ tasks: r, query: e = "", onDelete: t, onUpdate: a, onOpenViewer: n }) => {
+  const [s, i] = Z(null), [l, u] = Z(""), [d, y] = Z(null), R = q({}), j = !!e.trim();
+  H(() => {
+    if (!d) return;
+    const m = (k) => {
+      k.key === "Escape" && y(null);
+    };
+    return window.addEventListener("keydown", m), () => window.removeEventListener("keydown", m);
+  }, [d]);
+  const M = (m) => new Promise((k, C) => {
+    const h = new FileReader();
+    h.onload = () => {
+      typeof h.result == "string" ? k(h.result) : C(new Error("invalid file result"));
+    }, h.onerror = () => C(new Error("file read error")), h.readAsDataURL(m);
+  }), B = async (m, k) => {
+    if (k.length)
       try {
-        const C = Array.from(y).filter((M) => M.type.startsWith("image/"));
+        const C = k.filter((T) => T.type.startsWith("image/"));
         if (!C.length) return;
-        const I = await Promise.all(C.map((M) => u(M))), j = a.find((M) => M.id === f), F = Array.isArray(j?.images) && j.images.length ? j.images : j?.imageData ? [j.imageData] : [];
-        t(f, { images: [...F, ...I] });
+        const h = await Promise.all(C.map((T) => M(T))), _ = r.find((T) => T.id === m);
+        a(m, { images: [...je(_), ...h] });
       } catch (C) {
         console.error("failed to add images", C);
       }
-  }, v = (f, y) => {
-    const C = a.find((F) => F.id === f);
+  }, G = (m, k) => {
+    const C = r.find((_) => _.id === m);
     if (!C) return;
-    const j = (Array.isArray(C.images) && C.images.length ? C.images : C.imageData ? [C.imageData] : []).filter((F, M) => M !== y);
-    j.length ? t(f, { images: j }) : t(f, { images: [], imageData: void 0 });
-  }, A = (f, y, C, I) => {
-    if (typeof r == "function") {
-      r(f, y, C, I);
+    const h = je(C).filter((_, T) => T !== k);
+    h.length ? a(m, { images: h }) : a(m, { images: [], imageData: void 0 });
+  }, Q = () => {
+    d && (d.kind === "task" ? t(d.taskId) : G(d.taskId, d.index), y(null));
+  }, J = (m, k, C, h) => {
+    if (typeof n == "function") {
+      n(m, k, C, h);
       return;
     }
-    typeof Ee.openViewerCallback == "function" && Ee.openViewerCallback(f, y, C, I);
+    typeof Ce.openViewerCallback == "function" && Ce.openViewerCallback(m, k, C, h);
     try {
-      const j = new CustomEvent("sapwiki:openViewer", { detail: { taskId: f, images: y, index: C, title: I } });
-      window.dispatchEvent(j);
+      const _ = new CustomEvent("sapwiki:openViewer", { detail: { taskId: m, images: k, index: C, title: h } });
+      window.dispatchEvent(_);
     } catch {
     }
   };
-  return a.length ? /* @__PURE__ */ l.createElement("div", { className: "task-grid" }, a.map((f) => /* @__PURE__ */ l.createElement("article", { className: "card task-card", key: f.id }, /* @__PURE__ */ l.createElement("header", { className: "task-header" }, /* @__PURE__ */ l.createElement("div", null, /* @__PURE__ */ l.createElement("div", { className: "eyebrow" }, new Date(f.createdAt).toLocaleString()), /* @__PURE__ */ l.createElement("h3", null, f.title), /* @__PURE__ */ l.createElement("div", { className: "tags" }, n === f.id ? /* @__PURE__ */ l.createElement(l.Fragment, null, /* @__PURE__ */ l.createElement(
+  return r.length ? /* @__PURE__ */ o.createElement(o.Fragment, null, /* @__PURE__ */ o.createElement("div", { className: "task-grid" }, r.map((m) => /* @__PURE__ */ o.createElement("article", { className: "card task-card", key: m.id }, /* @__PURE__ */ o.createElement("header", { className: "task-header" }, /* @__PURE__ */ o.createElement("div", null, /* @__PURE__ */ o.createElement("div", { className: "eyebrow" }, new Date(m.createdAt).toLocaleString()), /* @__PURE__ */ o.createElement("h3", null, j ? ge(m.title, e) : m.title), /* @__PURE__ */ o.createElement("div", { className: "tags" }, s === m.id ? /* @__PURE__ */ o.createElement(o.Fragment, null, /* @__PURE__ */ o.createElement(
     "input",
     {
       className: "edit-tcodes-input",
-      value: i,
-      onChange: (y) => o(y.target.value),
+      value: l,
+      onChange: (k) => u(k.target.value),
       placeholder: "SE16, MM03"
     }
-  ), /* @__PURE__ */ l.createElement("div", { className: "edit-actions" }, /* @__PURE__ */ l.createElement(
+  ), /* @__PURE__ */ o.createElement("div", { className: "edit-actions" }, /* @__PURE__ */ o.createElement(
     "button",
     {
       type: "button",
       className: "ghost small",
       onClick: () => {
-        const y = i.split(",").map((C) => C.trim()).filter(Boolean);
-        t(f.id, { tCodes: y, tCode: "" }), s(null);
+        const k = l.split(",").map((C) => C.trim()).filter(Boolean);
+        a(m.id, { tCodes: k, tCode: "" }), i(null);
       }
     },
     "Save"
-  ), /* @__PURE__ */ l.createElement("button", { type: "button", className: "ghost small", onClick: () => s(null) }, "Cancel"))) : /* @__PURE__ */ l.createElement(l.Fragment, null, f.tCode ? /* @__PURE__ */ l.createElement("span", { className: "pill" }, f.tCode) : null, f.tCodes?.map((y) => /* @__PURE__ */ l.createElement("span", { key: `${f.id}-${y}`, className: "pill" }, y)), /* @__PURE__ */ l.createElement(
+  ), /* @__PURE__ */ o.createElement("button", { type: "button", className: "ghost small", onClick: () => i(null) }, "Cancel"))) : /* @__PURE__ */ o.createElement(o.Fragment, null, m.tCode ? /* @__PURE__ */ o.createElement("span", { className: "pill" }, j ? ge(m.tCode, e) : m.tCode) : null, m.tCodes?.map((k) => /* @__PURE__ */ o.createElement("span", { key: `${m.id}-${k}`, className: "pill" }, j ? ge(k, e) : k)), /* @__PURE__ */ o.createElement(
     "button",
     {
       type: "button",
       className: "ghost small",
       onClick: () => {
-        const y = [
-          ...Array.isArray(f.tCodes) ? f.tCodes : []
-        ];
-        f.tCode && !y.includes(f.tCode) && y.unshift(f.tCode), o(y.join(", ")), s(f.id);
+        const k = [...Array.isArray(m.tCodes) ? m.tCodes : []];
+        m.tCode && !k.includes(m.tCode) && k.unshift(m.tCode), u(k.join(", ")), i(m.id);
       }
     },
     "Edit"
-  )))), /* @__PURE__ */ l.createElement("button", { className: "ghost", onClick: () => e(f.id) }, "Delete")), /* @__PURE__ */ l.createElement("div", { className: "field" }, /* @__PURE__ */ l.createElement("label", null, "Description"), /* @__PURE__ */ l.createElement(
+  )))), /* @__PURE__ */ o.createElement(
+    "button",
+    {
+      className: "ghost",
+      onClick: () => y({ kind: "task", taskId: m.id, title: m.title })
+    },
+    "Delete"
+  )), j ? /* @__PURE__ */ o.createElement(o.Fragment, null, /* @__PURE__ */ o.createElement("div", { className: "field" }, /* @__PURE__ */ o.createElement("label", null, "Description"), /* @__PURE__ */ o.createElement("div", { className: "notes-readonly" }, m.requirement?.trim() ? ge(m.requirement, e) : /* @__PURE__ */ o.createElement("span", { className: "muted" }, "(empty)"))), /* @__PURE__ */ o.createElement("div", { className: "field notes-field" }, /* @__PURE__ */ o.createElement("label", null, "Steps / Notes"), /* @__PURE__ */ o.createElement("div", { className: "notes-readonly notes-readonly-tall" }, m.steps?.trim() ? ge(m.steps, e) : /* @__PURE__ */ o.createElement("span", { className: "muted" }, "(empty)")))) : /* @__PURE__ */ o.createElement(o.Fragment, null, /* @__PURE__ */ o.createElement("div", { className: "field" }, /* @__PURE__ */ o.createElement("label", null, "Description"), /* @__PURE__ */ o.createElement(
     "textarea",
     {
-      defaultValue: f.requirement,
-      onBlur: (y) => t(f.id, { requirement: y.target.value }),
+      defaultValue: m.requirement,
+      onBlur: (k) => a(m.id, { requirement: k.target.value }),
       rows: 3
     }
-  )), /* @__PURE__ */ l.createElement("div", { className: "field notes-field" }, /* @__PURE__ */ l.createElement("label", null, "Steps / Notes"), /* @__PURE__ */ l.createElement(
+  )), /* @__PURE__ */ o.createElement("div", { className: "field notes-field" }, /* @__PURE__ */ o.createElement("label", null, "Steps / Notes"), /* @__PURE__ */ o.createElement(
     "textarea",
     {
       className: "notes-input",
-      defaultValue: f.steps,
-      onBlur: (y) => t(f.id, { steps: y.target.value })
+      defaultValue: m.steps,
+      onBlur: (k) => a(m.id, { steps: k.target.value })
     }
-  )), (() => {
-    const y = Array.isArray(f.images) && f.images.length ? f.images : f.imageData ? [f.imageData] : [];
-    return y.length ? /* @__PURE__ */ l.createElement("div", { className: "field images" }, /* @__PURE__ */ l.createElement("label", null, "Image(s)", /* @__PURE__ */ l.createElement(
+  ))), (() => {
+    const k = je(m);
+    return /* @__PURE__ */ o.createElement("div", { className: "field images" }, /* @__PURE__ */ o.createElement("div", { className: "images-head" }, /* @__PURE__ */ o.createElement("span", { className: "images-label" }, "Image(s)"), /* @__PURE__ */ o.createElement(
       "button",
       {
         type: "button",
         className: "ghost small",
-        onClick: () => {
-          document.getElementById(`add-img-${f.id}`)?.click();
-        },
-        style: { marginLeft: 8 }
+        onClick: () => R.current[m.id]?.click()
       },
       "Add Image"
-    )), /* @__PURE__ */ l.createElement(
+    )), /* @__PURE__ */ o.createElement(
       "input",
       {
-        id: `add-img-${f.id}`,
+        ref: (C) => {
+          R.current[m.id] = C;
+        },
         type: "file",
         accept: "image/*",
         multiple: !0,
         style: { display: "none" },
-        onChange: (C) => d(f.id, C.target.files)
+        onChange: (C) => {
+          const h = C.target.files ? Array.from(C.target.files) : [];
+          C.target.value = "", B(m.id, h);
+        }
       }
-    ), /* @__PURE__ */ l.createElement("div", { className: "image-row" }, y.map((C, I) => /* @__PURE__ */ l.createElement(
+    ), k.length ? /* @__PURE__ */ o.createElement("div", { className: "image-row" }, k.map((C, h) => /* @__PURE__ */ o.createElement(
       "div",
       {
         className: "attach-preview",
-        key: `${f.id}-img-${I}`,
-        onClick: () => A(f.id, y, I, f.title),
+        key: `${m.id}-img-${h}`,
+        onClick: () => J(m.id, k, h, m.title),
         role: "button",
         tabIndex: 0,
-        onKeyDown: (j) => {
-          (j.key === "Enter" || j.key === " ") && A(f.id, y, I, f.title);
+        onKeyDown: (_) => {
+          (_.key === "Enter" || _.key === " ") && J(m.id, k, h, m.title);
         }
       },
-      /* @__PURE__ */ l.createElement(
+      /* @__PURE__ */ o.createElement(
         "img",
         {
           src: C,
-          alt: `${f.title} ${I + 1}`,
+          alt: `${m.title} ${h + 1}`,
           className: "preview clickable"
         }
       ),
-      /* @__PURE__ */ l.createElement(
+      /* @__PURE__ */ o.createElement(
         "button",
         {
           type: "button",
           className: "remove",
           "aria-label": "Delete image",
-          onClick: (j) => {
-            j.stopPropagation(), v(f.id, I);
+          onClick: (_) => {
+            _.stopPropagation(), y({
+              kind: "image",
+              taskId: m.id,
+              index: h,
+              src: C,
+              title: m.title
+            });
           }
         },
         "−"
       )
-    )))) : null;
-  })()))) : /* @__PURE__ */ l.createElement("div", { className: "empty card" }, /* @__PURE__ */ l.createElement("h3", null, "No entries yet"), /* @__PURE__ */ l.createElement("p", { className: "muted" }, "Add a new entry or import from your legacy backup."));
+    ))) : null);
+  })()))), d && /* @__PURE__ */ o.createElement(
+    ft,
+    {
+      className: "confirm-overlay",
+      labelledBy: "sapwiki-confirm-title",
+      onBackdrop: () => y(null)
+    },
+    /* @__PURE__ */ o.createElement("div", { className: "confirm-dialog" }, /* @__PURE__ */ o.createElement("h3", { id: "sapwiki-confirm-title" }, d.kind === "task" ? "Delete this entry?" : "Delete this image?"), d.kind === "task" ? /* @__PURE__ */ o.createElement("p", null, "「", d.title, "」及其圖片將會被永久刪除，無法復原。") : /* @__PURE__ */ o.createElement(o.Fragment, null, /* @__PURE__ */ o.createElement("p", null, "「", d.title, "」的第 ", d.index + 1, " 張圖片將會被永久刪除，無法復原。"), /* @__PURE__ */ o.createElement("img", { className: "confirm-thumb", src: d.src, alt: "Image pending deletion" })), /* @__PURE__ */ o.createElement("div", { className: "confirm-actions" }, /* @__PURE__ */ o.createElement("button", { type: "button", className: "ghost", onClick: () => y(null) }, "取消"), /* @__PURE__ */ o.createElement("button", { type: "button", className: "danger", onClick: Q }, "刪除")))
+  )) : /* @__PURE__ */ o.createElement("div", { className: "empty card" }, /* @__PURE__ */ o.createElement("h3", null, "No entries yet"), /* @__PURE__ */ o.createElement("p", { className: "muted" }, "Add a new entry or import from your legacy backup."));
 };
-function kt({
-  isOpen: a,
+function Tt({
+  isOpen: r,
   images: e,
   initialIndex: t,
-  title: r = "",
+  title: a = "",
   onClose: n,
   onSaveAnnotated: s
 }) {
-  const [i, o] = D(t), [u, d] = D(!1), [v, A] = D(!1), [f, y] = D("#ff3344"), [C, I] = D(4), [j, F] = D(0), [M, Q] = D(!1), X = H(null), b = H(null), O = H(null), Z = H(!1), $ = H(!1), U = H(null), k = H([]), S = () => {
-    const h = [
+  const [i, l] = Z(t), [u, d] = Z(!1), [y, R] = Z(!1), [j, M] = Z("#ff3344"), [B, G] = Z(4), [Q, J] = Z(0), [m, k] = Z(!1), C = q(null), h = q(null), _ = q(!1), T = q(!1), $ = q(null), D = q([]), I = () => {
+    const f = [
       window.visualViewport?.height ?? 0,
       window.innerHeight,
       document.documentElement?.clientHeight ?? 0
     ].filter((x) => Number.isFinite(x) && x > 0);
-    return h.length ? Math.min(...h) : window.innerHeight;
-  }, R = () => {
-    const h = S() * 0.01;
-    document.documentElement.style.setProperty("--pv-vh", `${h}px`);
-  }, V = ze(() => e[i], [e, i]);
-  G(() => {
-    a && (o(t), d(!1), A(!1), O.current && O.current.scrollIntoView({ behavior: "smooth", block: "center" }));
-  }, [t, a]), G(() => {
-    if (!a) return;
-    const h = (x) => {
-      x.key === "Escape" && n(), x.key === "ArrowRight" && o((P) => (P + 1) % e.length), x.key === "ArrowLeft" && o((P) => (P - 1 + e.length) % e.length);
+    return f.length ? Math.min(...f) : window.innerHeight;
+  }, A = () => {
+    const f = I() * 0.01;
+    document.documentElement.style.setProperty("--pv-vh", `${f}px`);
+  }, O = Ue(() => e[i], [e, i]);
+  H(() => {
+    r && (l(t), d(!1), R(!1));
+  }, [t, r]), H(() => {
+    if (!r) return;
+    const f = (x) => {
+      x.key === "Escape" && n(), x.key === "ArrowRight" && l((P) => (P + 1) % e.length), x.key === "ArrowLeft" && l((P) => (P - 1 + e.length) % e.length);
     };
-    return window.addEventListener("keydown", h), () => window.removeEventListener("keydown", h);
-  }, [e.length, a, n]);
-  const q = () => {
-    const h = b.current;
-    if (!h) return;
-    const x = h.toDataURL("image/png");
-    k.current[k.current.length - 1] !== x && (k.current = [...k.current, x], F(k.current.length - 1));
-  }, ge = () => {
-    const h = X.current, x = b.current;
-    if (!h || !x) return;
-    x.width = h.clientWidth, x.height = h.clientHeight;
+    return window.addEventListener("keydown", f), () => window.removeEventListener("keydown", f);
+  }, [e.length, r, n]);
+  const z = () => {
+    const f = h.current;
+    if (!f) return;
+    const x = f.toDataURL("image/png");
+    D.current[D.current.length - 1] !== x && (D.current = [...D.current, x], J(D.current.length - 1));
+  }, W = () => {
+    const f = C.current, x = h.current;
+    if (!f || !x) return;
+    x.width = f.clientWidth, x.height = f.clientHeight;
     const P = x.getContext("2d");
-    P && (P.clearRect(0, 0, x.width, x.height), k.current = [x.toDataURL("image/png")], F(0));
+    P && (P.clearRect(0, 0, x.width, x.height), D.current = [x.toDataURL("image/png")], J(0));
   };
-  G(() => {
-    if (!a) return;
-    R();
-    const h = () => {
-      R(), ge();
+  H(() => {
+    if (!r) return;
+    A();
+    const f = () => {
+      A(), W();
     }, x = window.visualViewport;
-    window.addEventListener("resize", h), x?.addEventListener("resize", h);
-    const P = window.requestAnimationFrame(h), z = window.setTimeout(h, 120);
+    window.addEventListener("resize", f), x?.addEventListener("resize", f);
+    const P = window.requestAnimationFrame(f), V = window.setTimeout(f, 120);
     return () => {
-      window.removeEventListener("resize", h), x?.removeEventListener("resize", h), window.cancelAnimationFrame(P), window.clearTimeout(z);
+      window.removeEventListener("resize", f), x?.removeEventListener("resize", f), window.cancelAnimationFrame(P), window.clearTimeout(V);
     };
-  }, [a, i]), G(() => {
-    if (!a) return;
-    const h = X.current;
-    if (!h || typeof ResizeObserver > "u") return;
+  }, [r, i]), H(() => {
+    if (!r) return;
+    const f = C.current;
+    if (!f || typeof ResizeObserver > "u") return;
     const x = new ResizeObserver(() => {
-      ge();
+      W();
     });
-    return x.observe(h), () => x.disconnect();
-  }, [a, i]), G(() => {
-    if (a)
-      return R(), () => {
+    return x.observe(f), () => x.disconnect();
+  }, [r, i]), H(() => {
+    if (r)
+      return A(), () => {
         document.documentElement.style.removeProperty("--pv-vh");
       };
-  }, [a]);
-  const _e = (h, x) => {
-    const P = b.current;
+  }, [r]);
+  const we = (f, x) => {
+    const P = h.current;
     if (!P) return;
-    const z = P.getContext("2d");
-    z && (z.globalCompositeOperation = v ? "destination-out" : "source-over", z.strokeStyle = v ? "rgba(0,0,0,1)" : f, z.lineWidth = C, z.lineCap = "round", z.lineJoin = "round", z.beginPath(), z.moveTo(h.x, h.y), z.lineTo(x.x, x.y), z.stroke());
-  }, Be = (h) => {
-    const x = b.current;
+    const V = P.getContext("2d");
+    V && (V.globalCompositeOperation = y ? "destination-out" : "source-over", V.strokeStyle = y ? "rgba(0,0,0,1)" : j, V.lineWidth = B, V.lineCap = "round", V.lineJoin = "round", V.beginPath(), V.moveTo(f.x, f.y), V.lineTo(x.x, x.y), V.stroke());
+  }, be = (f) => {
+    const x = h.current;
     if (!x) return { x: 0, y: 0 };
     const P = x.getBoundingClientRect();
-    return { x: h.clientX - P.left, y: h.clientY - P.top };
-  }, vt = (h) => {
+    return { x: f.clientX - P.left, y: f.clientY - P.top };
+  }, xt = (f) => {
     if (!u) return;
-    const x = Be(h);
-    Z.current = !0, $.current = !0, U.current = x, _e(x, x), h.currentTarget.setPointerCapture(h.pointerId);
-  }, yt = (h) => {
-    if (!u || !Z.current || !U.current) return;
-    const x = Be(h);
-    _e(U.current, x), $.current = !0, U.current = x;
-  }, Fe = (h) => {
-    Z.current && $.current && q(), Z.current = !1, $.current = !1, U.current = null, h.currentTarget.hasPointerCapture(h.pointerId) && h.currentTarget.releasePointerCapture(h.pointerId);
-  }, xt = () => {
-    const h = b.current;
-    if (!h || k.current.length <= 1) return;
-    k.current = k.current.slice(0, -1);
-    const x = k.current[k.current.length - 1];
+    const x = be(f);
+    _.current = !0, T.current = !0, $.current = x, we(x, x), f.currentTarget.setPointerCapture(f.pointerId);
+  }, wt = (f) => {
+    if (!u || !_.current || !$.current) return;
+    const x = be(f);
+    we($.current, x), T.current = !0, $.current = x;
+  }, We = (f) => {
+    _.current && T.current && z(), _.current = !1, T.current = !1, $.current = null, f.currentTarget.hasPointerCapture(f.pointerId) && f.currentTarget.releasePointerCapture(f.pointerId);
+  }, bt = () => {
+    const f = h.current;
+    if (!f || D.current.length <= 1) return;
+    D.current = D.current.slice(0, -1);
+    const x = D.current[D.current.length - 1];
     if (!x) return;
-    const P = h.getContext("2d");
+    const P = f.getContext("2d");
     if (!P) return;
-    const z = new Image();
-    z.onload = () => {
-      P.clearRect(0, 0, h.width, h.height), P.drawImage(z, 0, 0, h.width, h.height), F(k.current.length - 1);
-    }, z.src = x;
-  }, We = () => {
-    const h = b.current;
-    if (!h) return;
-    const x = h.getContext("2d");
-    x && (x.clearRect(0, 0, h.width, h.height), q());
-  }, _t = async () => {
-    const h = e[i], x = b.current, P = X.current;
-    if (!(!h || !x || !P)) {
-      Q(!0);
+    const V = new Image();
+    V.onload = () => {
+      P.clearRect(0, 0, f.width, f.height), P.drawImage(V, 0, 0, f.width, f.height), J(D.current.length - 1);
+    }, V.src = x;
+  }, qe = () => {
+    const f = h.current;
+    if (!f) return;
+    const x = f.getContext("2d");
+    x && (x.clearRect(0, 0, f.width, f.height), z());
+  }, kt = async () => {
+    const f = e[i], x = h.current, P = C.current;
+    if (!(!f || !x || !P)) {
+      k(!0);
       try {
-        const z = await new Promise((qe, He) => {
+        const V = await new Promise((He, Je) => {
           const ce = new Image();
           ce.onload = () => {
-            const Y = document.createElement("canvas");
-            Y.width = ce.naturalWidth, Y.height = ce.naturalHeight;
-            const Ie = Y.getContext("2d");
-            if (!Ie) {
-              He(new Error("Could not create drawing context."));
+            const K = document.createElement("canvas");
+            K.width = ce.naturalWidth, K.height = ce.naturalHeight;
+            const Oe = K.getContext("2d");
+            if (!Oe) {
+              Je(new Error("Could not create drawing context."));
               return;
             }
-            Ie.drawImage(ce, 0, 0, Y.width, Y.height);
-            const we = new Image();
-            we.onload = () => {
-              Ie.drawImage(we, 0, 0, Y.width, Y.height), qe(Y.toDataURL("image/png"));
-            }, we.onerror = () => qe(Y.toDataURL("image/png")), we.src = x.toDataURL("image/png");
-          }, ce.onerror = () => He(new Error("Failed to load source image.")), ce.src = h;
+            Oe.drawImage(ce, 0, 0, K.width, K.height);
+            const ke = new Image();
+            ke.onload = () => {
+              Oe.drawImage(ke, 0, 0, K.width, K.height), He(K.toDataURL("image/png"));
+            }, ke.onerror = () => He(K.toDataURL("image/png")), ke.src = x.toDataURL("image/png");
+          }, ce.onerror = () => Je(new Error("Failed to load source image.")), ce.src = f;
         });
-        s(z, i), We(), d(!1), A(!1);
+        s(V, i), qe(), d(!1), R(!1);
       } finally {
-        Q(!1);
+        k(!1);
       }
     }
   };
-  return !a || e.length === 0 || !V ? null : /* @__PURE__ */ l.createElement("div", { className: "pv-overlay", ref: O, role: "dialog", "aria-modal": "true" }, /* @__PURE__ */ l.createElement("div", { className: "pv-dialog" }, /* @__PURE__ */ l.createElement("div", { className: "pv-header" }, /* @__PURE__ */ l.createElement("p", { className: "pv-title" }, r, " - Image ", i + 1, " / ", e.length), /* @__PURE__ */ l.createElement("div", { className: "pv-controls" }, /* @__PURE__ */ l.createElement("button", { type: "button", onClick: () => o((h) => (h - 1 + e.length) % e.length) }, "Prev"), /* @__PURE__ */ l.createElement("button", { type: "button", onClick: () => o((h) => (h + 1) % e.length) }, "Next"), /* @__PURE__ */ l.createElement("button", { type: "button", onClick: n, className: "ghost" }, "Close"))), /* @__PURE__ */ l.createElement("div", { className: "pv-toolbar" }, /* @__PURE__ */ l.createElement("button", { type: "button", onClick: () => d((h) => !h), className: u ? "active" : "" }, u ? "Drawing On" : "Draw"), /* @__PURE__ */ l.createElement("button", { type: "button", onClick: () => {
-    A((h) => !h), u || d(!0);
-  }, className: v ? "active" : "" }, v ? "Eraser On" : "Eraser"), /* @__PURE__ */ l.createElement("div", { className: "pv-brush-group" }, /* @__PURE__ */ l.createElement("label", null, "Color"), /* @__PURE__ */ l.createElement("input", { type: "color", value: f, onChange: (h) => y(h.target.value), "aria-label": "Brush color" }), /* @__PURE__ */ l.createElement("label", { htmlFor: "brush-size" }, "Brush"), /* @__PURE__ */ l.createElement("input", { id: "brush-size", type: "range", min: 2, max: 18, value: C, onChange: (h) => I(Number(h.target.value)) })), /* @__PURE__ */ l.createElement("button", { type: "button", onClick: xt, disabled: j === 0 }, "Undo"), /* @__PURE__ */ l.createElement("button", { type: "button", onClick: We }, "Clear"), /* @__PURE__ */ l.createElement("button", { type: "button", onClick: _t, disabled: M, className: "primary" }, M ? "Saving..." : "Save")), /* @__PURE__ */ l.createElement("div", { className: "pv-body" }, /* @__PURE__ */ l.createElement("div", { className: "pv-image-wrap" }, /* @__PURE__ */ l.createElement(
+  return !r || e.length === 0 || !O ? null : /* @__PURE__ */ o.createElement(ft, { className: "pv-overlay" }, /* @__PURE__ */ o.createElement("div", { className: "pv-dialog" }, /* @__PURE__ */ o.createElement("div", { className: "pv-header" }, /* @__PURE__ */ o.createElement("p", { className: "pv-title" }, a, " - Image ", i + 1, " / ", e.length), /* @__PURE__ */ o.createElement("div", { className: "pv-controls" }, /* @__PURE__ */ o.createElement("button", { type: "button", onClick: () => l((f) => (f - 1 + e.length) % e.length) }, "Prev"), /* @__PURE__ */ o.createElement("button", { type: "button", onClick: () => l((f) => (f + 1) % e.length) }, "Next"), /* @__PURE__ */ o.createElement("button", { type: "button", onClick: n, className: "ghost" }, "Close"))), /* @__PURE__ */ o.createElement("div", { className: "pv-toolbar" }, /* @__PURE__ */ o.createElement("button", { type: "button", onClick: () => d((f) => !f), className: u ? "active" : "" }, u ? "Drawing On" : "Draw"), /* @__PURE__ */ o.createElement("button", { type: "button", onClick: () => {
+    R((f) => !f), u || d(!0);
+  }, className: y ? "active" : "" }, y ? "Eraser On" : "Eraser"), /* @__PURE__ */ o.createElement("div", { className: "pv-brush-group" }, /* @__PURE__ */ o.createElement("label", null, "Color"), /* @__PURE__ */ o.createElement("input", { type: "color", value: j, onChange: (f) => M(f.target.value), "aria-label": "Brush color" }), /* @__PURE__ */ o.createElement("label", { htmlFor: "brush-size" }, "Brush"), /* @__PURE__ */ o.createElement("input", { id: "brush-size", type: "range", min: 2, max: 18, value: B, onChange: (f) => G(Number(f.target.value)) })), /* @__PURE__ */ o.createElement("button", { type: "button", onClick: bt, disabled: Q === 0 }, "Undo"), /* @__PURE__ */ o.createElement("button", { type: "button", onClick: qe }, "Clear"), /* @__PURE__ */ o.createElement("button", { type: "button", onClick: kt, disabled: m, className: "primary" }, m ? "Saving..." : "Save")), /* @__PURE__ */ o.createElement("div", { className: "pv-body" }, /* @__PURE__ */ o.createElement("div", { className: "pv-image-wrap" }, /* @__PURE__ */ o.createElement(
     "img",
     {
-      ref: X,
-      src: V,
+      ref: C,
+      src: O,
       alt: `Viewer image ${i + 1}`,
       className: "pv-image",
-      onLoad: ge
+      onLoad: W
     }
-  ), /* @__PURE__ */ l.createElement("canvas", { ref: b, className: `pv-canvas ${u ? v ? "erase" : "draw" : "disabled"}`, onPointerDown: vt, onPointerMove: yt, onPointerUp: Fe, onPointerLeave: Fe })))));
+  ), /* @__PURE__ */ o.createElement("canvas", { ref: h, className: `pv-canvas ${u ? y ? "erase" : "draw" : "disabled"}`, onPointerDown: xt, onPointerMove: wt, onPointerUp: We, onPointerLeave: We })))));
 }
-var T;
-(function(a) {
-  a.assertEqual = (n) => {
+var S;
+(function(r) {
+  r.assertEqual = (n) => {
   };
   function e(n) {
   }
-  a.assertIs = e;
+  r.assertIs = e;
   function t(n) {
     throw new Error();
   }
-  a.assertNever = t, a.arrayToEnum = (n) => {
+  r.assertNever = t, r.arrayToEnum = (n) => {
     const s = {};
     for (const i of n)
       s[i] = i;
     return s;
-  }, a.getValidEnumValues = (n) => {
-    const s = a.objectKeys(n).filter((o) => typeof n[n[o]] != "number"), i = {};
-    for (const o of s)
-      i[o] = n[o];
-    return a.objectValues(i);
-  }, a.objectValues = (n) => a.objectKeys(n).map(function(s) {
+  }, r.getValidEnumValues = (n) => {
+    const s = r.objectKeys(n).filter((l) => typeof n[n[l]] != "number"), i = {};
+    for (const l of s)
+      i[l] = n[l];
+    return r.objectValues(i);
+  }, r.objectValues = (n) => r.objectKeys(n).map(function(s) {
     return n[s];
-  }), a.objectKeys = typeof Object.keys == "function" ? (n) => Object.keys(n) : (n) => {
+  }), r.objectKeys = typeof Object.keys == "function" ? (n) => Object.keys(n) : (n) => {
     const s = [];
     for (const i in n)
       Object.prototype.hasOwnProperty.call(n, i) && s.push(i);
     return s;
-  }, a.find = (n, s) => {
+  }, r.find = (n, s) => {
     for (const i of n)
       if (s(i))
         return i;
-  }, a.isInteger = typeof Number.isInteger == "function" ? (n) => Number.isInteger(n) : (n) => typeof n == "number" && Number.isFinite(n) && Math.floor(n) === n;
-  function r(n, s = " | ") {
+  }, r.isInteger = typeof Number.isInteger == "function" ? (n) => Number.isInteger(n) : (n) => typeof n == "number" && Number.isFinite(n) && Math.floor(n) === n;
+  function a(n, s = " | ") {
     return n.map((i) => typeof i == "string" ? `'${i}'` : i).join(s);
   }
-  a.joinValues = r, a.jsonStringifyReplacer = (n, s) => typeof s == "bigint" ? s.toString() : s;
-})(T || (T = {}));
-var Je;
-(function(a) {
-  a.mergeShapes = (e, t) => ({
+  r.joinValues = a, r.jsonStringifyReplacer = (n, s) => typeof s == "bigint" ? s.toString() : s;
+})(S || (S = {}));
+var Ye;
+(function(r) {
+  r.mergeShapes = (e, t) => ({
     ...e,
     ...t
     // second overwrites first
   });
-})(Je || (Je = {}));
-const m = T.arrayToEnum([
+})(Ye || (Ye = {}));
+const g = S.arrayToEnum([
   "string",
   "nan",
   "number",
@@ -438,28 +523,28 @@ const m = T.arrayToEnum([
   "never",
   "map",
   "set"
-]), te = (a) => {
-  switch (typeof a) {
+]), te = (r) => {
+  switch (typeof r) {
     case "undefined":
-      return m.undefined;
+      return g.undefined;
     case "string":
-      return m.string;
+      return g.string;
     case "number":
-      return Number.isNaN(a) ? m.nan : m.number;
+      return Number.isNaN(r) ? g.nan : g.number;
     case "boolean":
-      return m.boolean;
+      return g.boolean;
     case "function":
-      return m.function;
+      return g.function;
     case "bigint":
-      return m.bigint;
+      return g.bigint;
     case "symbol":
-      return m.symbol;
+      return g.symbol;
     case "object":
-      return Array.isArray(a) ? m.array : a === null ? m.null : a.then && typeof a.then == "function" && a.catch && typeof a.catch == "function" ? m.promise : typeof Map < "u" && a instanceof Map ? m.map : typeof Set < "u" && a instanceof Set ? m.set : typeof Date < "u" && a instanceof Date ? m.date : m.object;
+      return Array.isArray(r) ? g.array : r === null ? g.null : r.then && typeof r.then == "function" && r.catch && typeof r.catch == "function" ? g.promise : typeof Map < "u" && r instanceof Map ? g.map : typeof Set < "u" && r instanceof Set ? g.set : typeof Date < "u" && r instanceof Date ? g.date : g.object;
     default:
-      return m.unknown;
+      return g.unknown;
   }
-}, c = T.arrayToEnum([
+}, c = S.arrayToEnum([
   "invalid_type",
   "invalid_literal",
   "custom",
@@ -477,15 +562,15 @@ const m = T.arrayToEnum([
   "not_multiple_of",
   "not_finite"
 ]);
-class K extends Error {
+class X extends Error {
   get errors() {
     return this.issues;
   }
   constructor(e) {
-    super(), this.issues = [], this.addIssue = (r) => {
-      this.issues = [...this.issues, r];
-    }, this.addIssues = (r = []) => {
-      this.issues = [...this.issues, ...r];
+    super(), this.issues = [], this.addIssue = (a) => {
+      this.issues = [...this.issues, a];
+    }, this.addIssues = (a = []) => {
+      this.issues = [...this.issues, ...a];
     };
     const t = new.target.prototype;
     Object.setPrototypeOf ? Object.setPrototypeOf(this, t) : this.__proto__ = t, this.name = "ZodError", this.issues = e;
@@ -493,7 +578,7 @@ class K extends Error {
   format(e) {
     const t = e || function(s) {
       return s.message;
-    }, r = { _errors: [] }, n = (s) => {
+    }, a = { _errors: [] }, n = (s) => {
       for (const i of s.issues)
         if (i.code === "invalid_union")
           i.unionErrors.map(n);
@@ -502,65 +587,65 @@ class K extends Error {
         else if (i.code === "invalid_arguments")
           n(i.argumentsError);
         else if (i.path.length === 0)
-          r._errors.push(t(i));
+          a._errors.push(t(i));
         else {
-          let o = r, u = 0;
+          let l = a, u = 0;
           for (; u < i.path.length; ) {
             const d = i.path[u];
-            u === i.path.length - 1 ? (o[d] = o[d] || { _errors: [] }, o[d]._errors.push(t(i))) : o[d] = o[d] || { _errors: [] }, o = o[d], u++;
+            u === i.path.length - 1 ? (l[d] = l[d] || { _errors: [] }, l[d]._errors.push(t(i))) : l[d] = l[d] || { _errors: [] }, l = l[d], u++;
           }
         }
     };
-    return n(this), r;
+    return n(this), a;
   }
   static assert(e) {
-    if (!(e instanceof K))
+    if (!(e instanceof X))
       throw new Error(`Not a ZodError: ${e}`);
   }
   toString() {
     return this.message;
   }
   get message() {
-    return JSON.stringify(this.issues, T.jsonStringifyReplacer, 2);
+    return JSON.stringify(this.issues, S.jsonStringifyReplacer, 2);
   }
   get isEmpty() {
     return this.issues.length === 0;
   }
   flatten(e = (t) => t.message) {
-    const t = {}, r = [];
+    const t = {}, a = [];
     for (const n of this.issues)
       if (n.path.length > 0) {
         const s = n.path[0];
         t[s] = t[s] || [], t[s].push(e(n));
       } else
-        r.push(e(n));
-    return { formErrors: r, fieldErrors: t };
+        a.push(e(n));
+    return { formErrors: a, fieldErrors: t };
   }
   get formErrors() {
     return this.flatten();
   }
 }
-K.create = (a) => new K(a);
-const Ze = (a, e) => {
+X.create = (r) => new X(r);
+const $e = (r, e) => {
   let t;
-  switch (a.code) {
+  switch (r.code) {
     case c.invalid_type:
-      a.received === m.undefined ? t = "Required" : t = `Expected ${a.expected}, received ${a.received}`;
+      r.received === g.undefined ? t = "Required" : t = `Expected ${r.expected}, received ${r.received}`;
       break;
     case c.invalid_literal:
-      t = `Invalid literal value, expected ${JSON.stringify(a.expected, T.jsonStringifyReplacer)}`;
+      t = `Invalid literal value, expected ${JSON.stringify(r.expected, S.jsonStringifyReplacer)}`;
       break;
     case c.unrecognized_keys:
-      t = `Unrecognized key(s) in object: ${T.joinValues(a.keys, ", ")}`;
+      t = `Unrecognized key(s) in object: ${S.joinValues(r.keys, ", ")}`;
       break;
     case c.invalid_union:
       t = "Invalid input";
       break;
     case c.invalid_union_discriminator:
-      t = `Invalid discriminator value. Expected ${T.joinValues(a.options)}`;
+      t = `Invalid discriminator value. Expected ${S.joinValues(r.options)}`;
       break;
     case c.invalid_enum_value:
-      t = `Invalid enum value. Expected ${T.joinValues(a.options)}, received '${a.received}'`;
+      t = `Invalid enum value. Expected ${S.joinValues(r.options)}, received '${r.received}'`;
       break;
     case c.invalid_arguments:
       t = "Invalid function arguments";
@@ -572,13 +657,13 @@ const Ze = (a, e) => {
       t = "Invalid date";
       break;
     case c.invalid_string:
-      typeof a.validation == "object" ? "includes" in a.validation ? (t = `Invalid input: must include "${a.validation.includes}"`, typeof a.validation.position == "number" && (t = `${t} at one or more positions greater than or equal to ${a.validation.position}`)) : "startsWith" in a.validation ? t = `Invalid input: must start with "${a.validation.startsWith}"` : "endsWith" in a.validation ? t = `Invalid input: must end with "${a.validation.endsWith}"` : T.assertNever(a.validation) : a.validation !== "regex" ? t = `Invalid ${a.validation}` : t = "Invalid";
+      typeof r.validation == "object" ? "includes" in r.validation ? (t = `Invalid input: must include "${r.validation.includes}"`, typeof r.validation.position == "number" && (t = `${t} at one or more positions greater than or equal to ${r.validation.position}`)) : "startsWith" in r.validation ? t = `Invalid input: must start with "${r.validation.startsWith}"` : "endsWith" in r.validation ? t = `Invalid input: must end with "${r.validation.endsWith}"` : S.assertNever(r.validation) : r.validation !== "regex" ? t = `Invalid ${r.validation}` : t = "Invalid";
       break;
     case c.too_small:
-      a.type === "array" ? t = `Array must contain ${a.exact ? "exactly" : a.inclusive ? "at least" : "more than"} ${a.minimum} element(s)` : a.type === "string" ? t = `String must contain ${a.exact ? "exactly" : a.inclusive ? "at least" : "over"} ${a.minimum} character(s)` : a.type === "number" ? t = `Number must be ${a.exact ? "exactly equal to " : a.inclusive ? "greater than or equal to " : "greater than "}${a.minimum}` : a.type === "bigint" ? t = `Number must be ${a.exact ? "exactly equal to " : a.inclusive ? "greater than or equal to " : "greater than "}${a.minimum}` : a.type === "date" ? t = `Date must be ${a.exact ? "exactly equal to " : a.inclusive ? "greater than or equal to " : "greater than "}${new Date(Number(a.minimum))}` : t = "Invalid input";
+      r.type === "array" ? t = `Array must contain ${r.exact ? "exactly" : r.inclusive ? "at least" : "more than"} ${r.minimum} element(s)` : r.type === "string" ? t = `String must contain ${r.exact ? "exactly" : r.inclusive ? "at least" : "over"} ${r.minimum} character(s)` : r.type === "number" ? t = `Number must be ${r.exact ? "exactly equal to " : r.inclusive ? "greater than or equal to " : "greater than "}${r.minimum}` : r.type === "bigint" ? t = `Number must be ${r.exact ? "exactly equal to " : r.inclusive ? "greater than or equal to " : "greater than "}${r.minimum}` : r.type === "date" ? t = `Date must be ${r.exact ? "exactly equal to " : r.inclusive ? "greater than or equal to " : "greater than "}${new Date(Number(r.minimum))}` : t = "Invalid input";
       break;
     case c.too_big:
-      a.type === "array" ? t = `Array must contain ${a.exact ? "exactly" : a.inclusive ? "at most" : "less than"} ${a.maximum} element(s)` : a.type === "string" ? t = `String must contain ${a.exact ? "exactly" : a.inclusive ? "at most" : "under"} ${a.maximum} character(s)` : a.type === "number" ? t = `Number must be ${a.exact ? "exactly" : a.inclusive ? "less than or equal to" : "less than"} ${a.maximum}` : a.type === "bigint" ? t = `BigInt must be ${a.exact ? "exactly" : a.inclusive ? "less than or equal to" : "less than"} ${a.maximum}` : a.type === "date" ? t = `Date must be ${a.exact ? "exactly" : a.inclusive ? "smaller than or equal to" : "smaller than"} ${new Date(Number(a.maximum))}` : t = "Invalid input";
+      r.type === "array" ? t = `Array must contain ${r.exact ? "exactly" : r.inclusive ? "at most" : "less than"} ${r.maximum} element(s)` : r.type === "string" ? t = `String must contain ${r.exact ? "exactly" : r.inclusive ? "at most" : "under"} ${r.maximum} character(s)` : r.type === "number" ? t = `Number must be ${r.exact ? "exactly" : r.inclusive ? "less than or equal to" : "less than"} ${r.maximum}` : r.type === "bigint" ? t = `BigInt must be ${r.exact ? "exactly" : r.inclusive ? "less than or equal to" : "less than"} ${r.maximum}` : r.type === "date" ? t = `Date must be ${r.exact ? "exactly" : r.inclusive ? "smaller than or equal to" : "smaller than"} ${new Date(Number(r.maximum))}` : t = "Invalid input";
       break;
     case c.custom:
       t = "Invalid input";
@@ -587,22 +672,22 @@ const Ze = (a, e) => {
       t = "Intersection results could not be merged";
       break;
     case c.not_multiple_of:
-      t = `Number must be a multiple of ${a.multipleOf}`;
+      t = `Number must be a multiple of ${r.multipleOf}`;
       break;
     case c.not_finite:
       t = "Number must be finite";
       break;
     default:
-      t = e.defaultError, T.assertNever(a);
+      t = e.defaultError, S.assertNever(r);
   }
   return { message: t };
 };
-let Et = Ze;
-function Ct() {
-  return Et;
+let St = $e;
+function At() {
+  return St;
 }
-const Nt = (a) => {
-  const { data: e, path: t, errorMaps: r, issueData: n } = a, s = [...t, ...n.path || []], i = {
+const Rt = (r) => {
+  const { data: e, path: t, errorMaps: a, issueData: n } = r, s = [...t, ...n.path || []], i = {
     ...n,
     path: s
   };
@@ -612,35 +697,35 @@ const Nt = (a) => {
       path: s,
       message: n.message
     };
-  let o = "";
-  const u = r.filter((d) => !!d).slice().reverse();
+  let l = "";
+  const u = a.filter((d) => !!d).slice().reverse();
   for (const d of u)
-    o = d(i, { data: e, defaultError: o }).message;
+    l = d(i, { data: e, defaultError: l }).message;
   return {
     ...n,
     path: s,
-    message: o
+    message: l
   };
 };
-function p(a, e) {
-  const t = Ct(), r = Nt({
+function p(r, e) {
+  const t = At(), a = Rt({
     issueData: e,
-    data: a.data,
-    path: a.path,
+    data: r.data,
+    path: r.path,
     errorMaps: [
-      a.common.contextualErrorMap,
+      r.common.contextualErrorMap,
       // contextual error map is first priority
-      a.schemaErrorMap,
+      r.schemaErrorMap,
       // then schema-bound map if available
       t,
       // then global override map
-      t === Ze ? void 0 : Ze
+      t === $e ? void 0 : $e
       // then global default map
     ].filter((n) => !!n)
   });
-  a.common.issues.push(r);
+  r.common.issues.push(a);
 }
-class B {
+class U {
   constructor() {
     this.value = "valid";
   }
@@ -651,75 +736,75 @@ class B {
     this.value !== "aborted" && (this.value = "aborted");
   }
   static mergeArray(e, t) {
-    const r = [];
+    const a = [];
     for (const n of t) {
       if (n.status === "aborted")
-        return _;
-      n.status === "dirty" && e.dirty(), r.push(n.value);
+        return w;
+      n.status === "dirty" && e.dirty(), a.push(n.value);
     }
-    return { status: e.value, value: r };
+    return { status: e.value, value: a };
   }
   static async mergeObjectAsync(e, t) {
-    const r = [];
+    const a = [];
     for (const n of t) {
       const s = await n.key, i = await n.value;
-      r.push({
+      a.push({
         key: s,
         value: i
       });
     }
-    return B.mergeObjectSync(e, r);
+    return U.mergeObjectSync(e, a);
   }
   static mergeObjectSync(e, t) {
-    const r = {};
+    const a = {};
     for (const n of t) {
       const { key: s, value: i } = n;
       if (s.status === "aborted" || i.status === "aborted")
-        return _;
-      s.status === "dirty" && e.dirty(), i.status === "dirty" && e.dirty(), s.value !== "__proto__" && (typeof i.value < "u" || n.alwaysSet) && (r[s.value] = i.value);
+        return w;
+      s.status === "dirty" && e.dirty(), i.status === "dirty" && e.dirty(), s.value !== "__proto__" && (typeof i.value < "u" || n.alwaysSet) && (a[s.value] = i.value);
     }
-    return { status: e.value, value: r };
+    return { status: e.value, value: a };
   }
 }
-const _ = Object.freeze({
+const w = Object.freeze({
   status: "aborted"
-}), ve = (a) => ({ status: "dirty", value: a }), W = (a) => ({ status: "valid", value: a }), Ye = (a) => a.status === "aborted", Ge = (a) => a.status === "dirty", ue = (a) => a.status === "valid", Ce = (a) => typeof Promise < "u" && a instanceof Promise;
-var g;
-(function(a) {
-  a.errToObj = (e) => typeof e == "string" ? { message: e } : e || {}, a.toString = (e) => typeof e == "string" ? e : e?.message;
-})(g || (g = {}));
+}), ve = (r) => ({ status: "dirty", value: r }), F = (r) => ({ status: "valid", value: r }), Ge = (r) => r.status === "aborted", Ke = (r) => r.status === "dirty", ue = (r) => r.status === "valid", Ne = (r) => typeof Promise < "u" && r instanceof Promise;
+var v;
+(function(r) {
+  r.errToObj = (e) => typeof e == "string" ? { message: e } : e || {}, r.toString = (e) => typeof e == "string" ? e : e?.message;
+})(v || (v = {}));
 class se {
-  constructor(e, t, r, n) {
-    this._cachedPath = [], this.parent = e, this.data = t, this._path = r, this._key = n;
+  constructor(e, t, a, n) {
+    this._cachedPath = [], this.parent = e, this.data = t, this._path = a, this._key = n;
   }
   get path() {
     return this._cachedPath.length || (Array.isArray(this._key) ? this._cachedPath.push(...this._path, ...this._key) : this._cachedPath.push(...this._path, this._key)), this._cachedPath;
   }
 }
-const Ke = (a, e) => {
+const Xe = (r, e) => {
   if (ue(e))
     return { success: !0, data: e.value };
-  if (!a.common.issues.length)
+  if (!r.common.issues.length)
     throw new Error("Validation failed but no issues detected.");
   return {
     success: !1,
     get error() {
       if (this._error)
         return this._error;
-      const t = new K(a.common.issues);
+      const t = new X(r.common.issues);
       return this._error = t, this._error;
     }
   };
 };
-function E(a) {
-  if (!a)
+function E(r) {
+  if (!r)
     return {};
-  const { errorMap: e, invalid_type_error: t, required_error: r, description: n } = a;
-  if (e && (t || r))
+  const { errorMap: e, invalid_type_error: t, required_error: a, description: n } = r;
+  if (e && (t || a))
     throw new Error(`Can't use "invalid_type_error" or "required_error" in conjunction with custom error map.`);
-  return e ? { errorMap: e, description: n } : { errorMap: (i, o) => {
-    const { message: u } = a;
-    return i.code === "invalid_enum_value" ? { message: u ?? o.defaultError } : typeof o.data > "u" ? { message: u ?? r ?? o.defaultError } : i.code !== "invalid_type" ? { message: o.defaultError } : { message: u ?? t ?? o.defaultError };
+  return e ? { errorMap: e, description: n } : { errorMap: (i, l) => {
+    const { message: u } = r;
+    return i.code === "invalid_enum_value" ? { message: u ?? l.defaultError } : typeof l.data > "u" ? { message: u ?? a ?? l.defaultError } : i.code !== "invalid_type" ? { message: l.defaultError } : { message: u ?? t ?? l.defaultError };
   }, description: n };
 }
 class N {
@@ -741,7 +826,7 @@ class N {
   }
   _processInputParams(e) {
     return {
-      status: new B(),
+      status: new U(),
       ctx: {
         common: e.parent.common,
         data: e.data,
@@ -754,7 +839,7 @@ class N {
   }
   _parseSync(e) {
     const t = this._parse(e);
-    if (Ce(t))
+    if (Ne(t))
       throw new Error("Synchronous parse encountered promise.");
     return t;
   }
@@ -763,13 +848,13 @@ class N {
     return Promise.resolve(t);
   }
   parse(e, t) {
-    const r = this.safeParse(e, t);
-    if (r.success)
-      return r.data;
-    throw r.error;
+    const a = this.safeParse(e, t);
+    if (a.success)
+      return a.data;
+    throw a.error;
   }
   safeParse(e, t) {
-    const r = {
+    const a = {
       common: {
         issues: [],
         async: t?.async ?? !1,
@@ -780,8 +865,8 @@ class N {
       parent: null,
       data: e,
       parsedType: te(e)
-    }, n = this._parseSync({ data: e, path: r.path, parent: r });
-    return Ke(r, n);
+    }, n = this._parseSync({ data: e, path: a.path, parent: a });
+    return Xe(a, n);
   }
   "~validate"(e) {
     const t = {
@@ -797,32 +882,32 @@ class N {
     };
     if (!this["~standard"].async)
       try {
-        const r = this._parseSync({ data: e, path: [], parent: t });
-        return ue(r) ? {
-          value: r.value
+        const a = this._parseSync({ data: e, path: [], parent: t });
+        return ue(a) ? {
+          value: a.value
         } : {
           issues: t.common.issues
         };
-      } catch (r) {
-        r?.message?.toLowerCase()?.includes("encountered") && (this["~standard"].async = !0), t.common = {
+      } catch (a) {
+        a?.message?.toLowerCase()?.includes("encountered") && (this["~standard"].async = !0), t.common = {
           issues: [],
           async: !0
         };
       }
-    return this._parseAsync({ data: e, path: [], parent: t }).then((r) => ue(r) ? {
-      value: r.value
+    return this._parseAsync({ data: e, path: [], parent: t }).then((a) => ue(a) ? {
+      value: a.value
     } : {
       issues: t.common.issues
     });
   }
   async parseAsync(e, t) {
-    const r = await this.safeParseAsync(e, t);
-    if (r.success)
-      return r.data;
-    throw r.error;
+    const a = await this.safeParseAsync(e, t);
+    if (a.success)
+      return a.data;
+    throw a.error;
   }
   async safeParseAsync(e, t) {
-    const r = {
+    const a = {
       common: {
         issues: [],
         contextualErrorMap: t?.errorMap,
@@ -833,26 +918,26 @@ class N {
       parent: null,
       data: e,
       parsedType: te(e)
-    }, n = this._parse({ data: e, path: r.path, parent: r }), s = await (Ce(n) ? n : Promise.resolve(n));
-    return Ke(r, s);
+    }, n = this._parse({ data: e, path: a.path, parent: a }), s = await (Ne(n) ? n : Promise.resolve(n));
+    return Xe(a, s);
   }
   refine(e, t) {
-    const r = (n) => typeof t == "string" || typeof t > "u" ? { message: t } : typeof t == "function" ? t(n) : t;
+    const a = (n) => typeof t == "string" || typeof t > "u" ? { message: t } : typeof t == "function" ? t(n) : t;
     return this._refinement((n, s) => {
-      const i = e(n), o = () => s.addIssue({
+      const i = e(n), l = () => s.addIssue({
         code: c.custom,
-        ...r(n)
+        ...a(n)
       });
-      return typeof Promise < "u" && i instanceof Promise ? i.then((u) => u ? !0 : (o(), !1)) : i ? !0 : (o(), !1);
+      return typeof Promise < "u" && i instanceof Promise ? i.then((u) => u ? !0 : (l(), !1)) : i ? !0 : (l(), !1);
     });
   }
   refinement(e, t) {
-    return this._refinement((r, n) => e(r) ? !0 : (n.addIssue(typeof t == "function" ? t(r, n) : t), !1));
+    return this._refinement((a, n) => e(a) ? !0 : (n.addIssue(typeof t == "function" ? t(a, n) : t), !1));
   }
   _refinement(e) {
-    return new he({
+    return new me({
       schema: this,
-      typeName: w.ZodEffects,
+      typeName: b.ZodEffects,
       effect: { type: "refinement", refinement: e }
     });
   }
@@ -870,54 +955,54 @@ class N {
     return ne.create(this, this._def);
   }
   nullable() {
-    return me.create(this, this._def);
+    return he.create(this, this._def);
   }
   nullish() {
     return this.nullable().optional();
   }
   array() {
-    return J.create(this);
+    return Y.create(this);
   }
   promise() {
-    return Se.create(this, this._def);
+    return Re.create(this, this._def);
   }
   or(e) {
-    return Te.create([this, e], this._def);
+    return Se.create([this, e], this._def);
   }
   and(e) {
     return Ae.create(this, e, this._def);
   }
   transform(e) {
-    return new he({
+    return new me({
       ...E(this._def),
       schema: this,
-      typeName: w.ZodEffects,
+      typeName: b.ZodEffects,
       effect: { type: "transform", transform: e }
     });
   }
   default(e) {
     const t = typeof e == "function" ? e : () => e;
-    return new De({
+    return new Pe({
       ...E(this._def),
       innerType: this,
       defaultValue: t,
-      typeName: w.ZodDefault
+      typeName: b.ZodDefault
     });
   }
   brand() {
-    return new Yt({
-      typeName: w.ZodBranded,
+    return new Qt({
+      typeName: b.ZodBranded,
       type: this,
       ...E(this._def)
     });
   }
   catch(e) {
     const t = typeof e == "function" ? e : () => e;
-    return new $e({
+    return new Le({
       ...E(this._def),
       innerType: this,
       catchValue: t,
-      typeName: w.ZodCatch
+      typeName: b.ZodCatch
     });
   }
   describe(e) {
@@ -928,10 +1013,10 @@ class N {
     });
   }
   pipe(e) {
-    return Me.create(this, e);
+    return Be.create(this, e);
   }
   readonly() {
-    return Pe.create(this);
+    return ze.create(this);
   }
   isOptional() {
     return this.safeParse(void 0).success;
@@ -940,53 +1025,53 @@ class N {
     return this.safeParse(null).success;
   }
 }
-const Tt = /^c[^\s-]{8,}$/i, At = /^[0-9a-z]+$/, St = /^[0-9A-HJKMNP-TV-Z]{26}$/i, Rt = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i, It = /^[a-z0-9_-]{21}$/i, Ot = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/, Zt = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/, jt = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i, Dt = "^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$";
-let Oe;
-const $t = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, Pt = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/, Lt = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/, Vt = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, zt = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/, Mt = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/, pt = "((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))", Ut = new RegExp(`^${pt}$`);
-function ft(a) {
+const It = /^c[^\s-]{8,}$/i, Ot = /^[0-9a-z]+$/, jt = /^[0-9A-HJKMNP-TV-Z]{26}$/i, Zt = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i, $t = /^[a-z0-9_-]{21}$/i, Dt = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/, Pt = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/, Lt = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i, zt = "^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$";
+let Ze;
+const Vt = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, Mt = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/, Ut = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/, Bt = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, Ft = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/, Wt = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/, mt = "((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))", qt = new RegExp(`^${mt}$`);
+function ht(r) {
   let e = "[0-5]\\d";
-  a.precision ? e = `${e}\\.\\d{${a.precision}}` : a.precision == null && (e = `${e}(\\.\\d+)?`);
-  const t = a.precision ? "+" : "?";
+  r.precision ? e = `${e}\\.\\d{${r.precision}}` : r.precision == null && (e = `${e}(\\.\\d+)?`);
+  const t = r.precision ? "+" : "?";
   return `([01]\\d|2[0-3]):[0-5]\\d(:${e})${t}`;
 }
-function Bt(a) {
-  return new RegExp(`^${ft(a)}$`);
+function Ht(r) {
+  return new RegExp(`^${ht(r)}$`);
 }
-function Ft(a) {
-  let e = `${pt}T${ft(a)}`;
+function Jt(r) {
+  let e = `${mt}T${ht(r)}`;
   const t = [];
-  return t.push(a.local ? "Z?" : "Z"), a.offset && t.push("([+-]\\d{2}:?\\d{2})"), e = `${e}(${t.join("|")})`, new RegExp(`^${e}$`);
+  return t.push(r.local ? "Z?" : "Z"), r.offset && t.push("([+-]\\d{2}:?\\d{2})"), e = `${e}(${t.join("|")})`, new RegExp(`^${e}$`);
 }
-function Wt(a, e) {
-  return !!((e === "v4" || !e) && $t.test(a) || (e === "v6" || !e) && Lt.test(a));
+function Yt(r, e) {
+  return !!((e === "v4" || !e) && Vt.test(r) || (e === "v6" || !e) && Ut.test(r));
 }
-function qt(a, e) {
-  if (!Ot.test(a))
+function Gt(r, e) {
+  if (!Dt.test(r))
     return !1;
   try {
-    const [t] = a.split(".");
+    const [t] = r.split(".");
     if (!t)
       return !1;
-    const r = t.replace(/-/g, "+").replace(/_/g, "/").padEnd(t.length + (4 - t.length % 4) % 4, "="), n = JSON.parse(atob(r));
+    const a = t.replace(/-/g, "+").replace(/_/g, "/").padEnd(t.length + (4 - t.length % 4) % 4, "="), n = JSON.parse(atob(a));
     return !(typeof n != "object" || n === null || "typ" in n && n?.typ !== "JWT" || !n.alg || e && n.alg !== e);
   } catch {
     return !1;
   }
 }
-function Ht(a, e) {
-  return !!((e === "v4" || !e) && Pt.test(a) || (e === "v6" || !e) && Vt.test(a));
+function Kt(r, e) {
+  return !!((e === "v4" || !e) && Mt.test(r) || (e === "v6" || !e) && Bt.test(r));
 }
-class re extends N {
+class ae extends N {
   _parse(e) {
-    if (this._def.coerce && (e.data = String(e.data)), this._getType(e) !== m.string) {
+    if (this._def.coerce && (e.data = String(e.data)), this._getType(e) !== g.string) {
       const s = this._getOrReturnCtx(e);
       return p(s, {
         code: c.invalid_type,
-        expected: m.string,
+        expected: g.string,
         received: s.parsedType
-      }), _;
+      }), w;
     }
-    const r = new B();
+    const a = new U();
     let n;
     for (const s of this._def.checks)
       if (s.kind === "min")
@@ -997,7 +1082,7 @@ class re extends N {
           inclusive: !0,
           exact: !1,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "max")
         e.data.length > s.value && (n = this._getOrReturnCtx(e, n), p(n, {
           code: c.too_big,
@@ -1006,66 +1091,66 @@ class re extends N {
           inclusive: !0,
           exact: !1,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "length") {
-        const i = e.data.length > s.value, o = e.data.length < s.value;
-        (i || o) && (n = this._getOrReturnCtx(e, n), i ? p(n, {
+        const i = e.data.length > s.value, l = e.data.length < s.value;
+        (i || l) && (n = this._getOrReturnCtx(e, n), i ? p(n, {
           code: c.too_big,
           maximum: s.value,
           type: "string",
           inclusive: !0,
           exact: !0,
           message: s.message
-        }) : o && p(n, {
+        }) : l && p(n, {
           code: c.too_small,
           minimum: s.value,
           type: "string",
           inclusive: !0,
           exact: !0,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       } else if (s.kind === "email")
-        jt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        Lt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "email",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "emoji")
-        Oe || (Oe = new RegExp(Dt, "u")), Oe.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        Ze || (Ze = new RegExp(zt, "u")), Ze.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "emoji",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "uuid")
-        Rt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        Zt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "uuid",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "nanoid")
-        It.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        $t.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "nanoid",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "cuid")
-        Tt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        It.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "cuid",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "cuid2")
-        At.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        Ot.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "cuid2",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "ulid")
-        St.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+        jt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
           validation: "ulid",
           code: c.invalid_string,
           message: s.message
-        }), r.dirty());
+        }), a.dirty());
       else if (s.kind === "url")
         try {
           new URL(e.data);
@@ -1074,117 +1159,117 @@ class re extends N {
             validation: "url",
             code: c.invalid_string,
             message: s.message
-          }), r.dirty();
+          }), a.dirty();
         }
       else s.kind === "regex" ? (s.regex.lastIndex = 0, s.regex.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "regex",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty())) : s.kind === "trim" ? e.data = e.data.trim() : s.kind === "includes" ? e.data.includes(s.value, s.position) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty())) : s.kind === "trim" ? e.data = e.data.trim() : s.kind === "includes" ? e.data.includes(s.value, s.position) || (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.invalid_string,
         validation: { includes: s.value, position: s.position },
         message: s.message
-      }), r.dirty()) : s.kind === "toLowerCase" ? e.data = e.data.toLowerCase() : s.kind === "toUpperCase" ? e.data = e.data.toUpperCase() : s.kind === "startsWith" ? e.data.startsWith(s.value) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "toLowerCase" ? e.data = e.data.toLowerCase() : s.kind === "toUpperCase" ? e.data = e.data.toUpperCase() : s.kind === "startsWith" ? e.data.startsWith(s.value) || (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.invalid_string,
         validation: { startsWith: s.value },
         message: s.message
-      }), r.dirty()) : s.kind === "endsWith" ? e.data.endsWith(s.value) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "endsWith" ? e.data.endsWith(s.value) || (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.invalid_string,
         validation: { endsWith: s.value },
         message: s.message
-      }), r.dirty()) : s.kind === "datetime" ? Ft(s).test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "datetime" ? Jt(s).test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.invalid_string,
         validation: "datetime",
         message: s.message
-      }), r.dirty()) : s.kind === "date" ? Ut.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "date" ? qt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.invalid_string,
         validation: "date",
         message: s.message
-      }), r.dirty()) : s.kind === "time" ? Bt(s).test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "time" ? Ht(s).test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.invalid_string,
         validation: "time",
         message: s.message
-      }), r.dirty()) : s.kind === "duration" ? Zt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "duration" ? Pt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "duration",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty()) : s.kind === "ip" ? Wt(e.data, s.version) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "ip" ? Yt(e.data, s.version) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "ip",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty()) : s.kind === "jwt" ? qt(e.data, s.alg) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "jwt" ? Gt(e.data, s.alg) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "jwt",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty()) : s.kind === "cidr" ? Ht(e.data, s.version) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "cidr" ? Kt(e.data, s.version) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "cidr",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty()) : s.kind === "base64" ? zt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "base64" ? Ft.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "base64",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty()) : s.kind === "base64url" ? Mt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "base64url" ? Wt.test(e.data) || (n = this._getOrReturnCtx(e, n), p(n, {
         validation: "base64url",
         code: c.invalid_string,
         message: s.message
-      }), r.dirty()) : T.assertNever(s);
-    return { status: r.value, value: e.data };
+      }), a.dirty()) : S.assertNever(s);
+    return { status: a.value, value: e.data };
   }
-  _regex(e, t, r) {
+  _regex(e, t, a) {
     return this.refinement((n) => e.test(n), {
       validation: t,
       code: c.invalid_string,
-      ...g.errToObj(r)
+      ...v.errToObj(a)
     });
   }
   _addCheck(e) {
-    return new re({
+    return new ae({
       ...this._def,
       checks: [...this._def.checks, e]
     });
   }
   email(e) {
-    return this._addCheck({ kind: "email", ...g.errToObj(e) });
+    return this._addCheck({ kind: "email", ...v.errToObj(e) });
   }
   url(e) {
-    return this._addCheck({ kind: "url", ...g.errToObj(e) });
+    return this._addCheck({ kind: "url", ...v.errToObj(e) });
   }
   emoji(e) {
-    return this._addCheck({ kind: "emoji", ...g.errToObj(e) });
+    return this._addCheck({ kind: "emoji", ...v.errToObj(e) });
   }
   uuid(e) {
-    return this._addCheck({ kind: "uuid", ...g.errToObj(e) });
+    return this._addCheck({ kind: "uuid", ...v.errToObj(e) });
   }
   nanoid(e) {
-    return this._addCheck({ kind: "nanoid", ...g.errToObj(e) });
+    return this._addCheck({ kind: "nanoid", ...v.errToObj(e) });
   }
   cuid(e) {
-    return this._addCheck({ kind: "cuid", ...g.errToObj(e) });
+    return this._addCheck({ kind: "cuid", ...v.errToObj(e) });
   }
   cuid2(e) {
-    return this._addCheck({ kind: "cuid2", ...g.errToObj(e) });
+    return this._addCheck({ kind: "cuid2", ...v.errToObj(e) });
   }
   ulid(e) {
-    return this._addCheck({ kind: "ulid", ...g.errToObj(e) });
+    return this._addCheck({ kind: "ulid", ...v.errToObj(e) });
   }
   base64(e) {
-    return this._addCheck({ kind: "base64", ...g.errToObj(e) });
+    return this._addCheck({ kind: "base64", ...v.errToObj(e) });
   }
   base64url(e) {
     return this._addCheck({
       kind: "base64url",
-      ...g.errToObj(e)
+      ...v.errToObj(e)
     });
   }
   jwt(e) {
-    return this._addCheck({ kind: "jwt", ...g.errToObj(e) });
+    return this._addCheck({ kind: "jwt", ...v.errToObj(e) });
   }
   ip(e) {
-    return this._addCheck({ kind: "ip", ...g.errToObj(e) });
+    return this._addCheck({ kind: "ip", ...v.errToObj(e) });
   }
   cidr(e) {
-    return this._addCheck({ kind: "cidr", ...g.errToObj(e) });
+    return this._addCheck({ kind: "cidr", ...v.errToObj(e) });
   }
   datetime(e) {
     return typeof e == "string" ? this._addCheck({
@@ -1198,7 +1283,7 @@ class re extends N {
       precision: typeof e?.precision > "u" ? null : e?.precision,
       offset: e?.offset ?? !1,
       local: e?.local ?? !1,
-      ...g.errToObj(e?.message)
+      ...v.errToObj(e?.message)
     });
   }
   date(e) {
@@ -1212,17 +1297,17 @@ class re extends N {
     }) : this._addCheck({
       kind: "time",
       precision: typeof e?.precision > "u" ? null : e?.precision,
-      ...g.errToObj(e?.message)
+      ...v.errToObj(e?.message)
     });
   }
   duration(e) {
-    return this._addCheck({ kind: "duration", ...g.errToObj(e) });
+    return this._addCheck({ kind: "duration", ...v.errToObj(e) });
   }
   regex(e, t) {
     return this._addCheck({
       kind: "regex",
       regex: e,
-      ...g.errToObj(t)
+      ...v.errToObj(t)
     });
   }
   includes(e, t) {
@@ -1230,64 +1315,64 @@ class re extends N {
       kind: "includes",
       value: e,
       position: t?.position,
-      ...g.errToObj(t?.message)
+      ...v.errToObj(t?.message)
     });
   }
   startsWith(e, t) {
     return this._addCheck({
       kind: "startsWith",
       value: e,
-      ...g.errToObj(t)
+      ...v.errToObj(t)
     });
   }
   endsWith(e, t) {
     return this._addCheck({
       kind: "endsWith",
       value: e,
-      ...g.errToObj(t)
+      ...v.errToObj(t)
     });
   }
   min(e, t) {
     return this._addCheck({
       kind: "min",
       value: e,
-      ...g.errToObj(t)
+      ...v.errToObj(t)
     });
   }
   max(e, t) {
     return this._addCheck({
       kind: "max",
       value: e,
-      ...g.errToObj(t)
+      ...v.errToObj(t)
     });
   }
   length(e, t) {
     return this._addCheck({
       kind: "length",
       value: e,
-      ...g.errToObj(t)
+      ...v.errToObj(t)
     });
   }
   /**
    * Equivalent to `.min(1)`
    */
   nonempty(e) {
-    return this.min(1, g.errToObj(e));
+    return this.min(1, v.errToObj(e));
   }
   trim() {
-    return new re({
+    return new ae({
       ...this._def,
       checks: [...this._def.checks, { kind: "trim" }]
     });
   }
   toLowerCase() {
-    return new re({
+    return new ae({
       ...this._def,
       checks: [...this._def.checks, { kind: "toLowerCase" }]
     });
   }
   toUpperCase() {
-    return new re({
+    return new ae({
       ...this._def,
       checks: [...this._def.checks, { kind: "toUpperCase" }]
     });
@@ -1353,14 +1438,14 @@ class re extends N {
     return e;
   }
 }
-re.create = (a) => new re({
+ae.create = (r) => new ae({
   checks: [],
-  typeName: w.ZodString,
-  coerce: a?.coerce ?? !1,
-  ...E(a)
+  typeName: b.ZodString,
+  coerce: r?.coerce ?? !1,
+  ...E(r)
 });
-function Jt(a, e) {
-  const t = (a.toString().split(".")[1] || "").length, r = (e.toString().split(".")[1] || "").length, n = t > r ? t : r, s = Number.parseInt(a.toFixed(n).replace(".", "")), i = Number.parseInt(e.toFixed(n).replace(".", ""));
+function Xt(r, e) {
+  const t = (r.toString().split(".")[1] || "").length, a = (e.toString().split(".")[1] || "").length, n = t > a ? t : a, s = Number.parseInt(r.toFixed(n).replace(".", "")), i = Number.parseInt(e.toFixed(n).replace(".", ""));
   return s % i / 10 ** n;
 }
 class pe extends N {
@@ -1368,59 +1453,59 @@ class pe extends N {
     super(...arguments), this.min = this.gte, this.max = this.lte, this.step = this.multipleOf;
   }
   _parse(e) {
-    if (this._def.coerce && (e.data = Number(e.data)), this._getType(e) !== m.number) {
+    if (this._def.coerce && (e.data = Number(e.data)), this._getType(e) !== g.number) {
       const s = this._getOrReturnCtx(e);
       return p(s, {
         code: c.invalid_type,
-        expected: m.number,
+        expected: g.number,
         received: s.parsedType
-      }), _;
+      }), w;
     }
-    let r;
-    const n = new B();
+    let a;
+    const n = new U();
     for (const s of this._def.checks)
-      s.kind === "int" ? T.isInteger(e.data) || (r = this._getOrReturnCtx(e, r), p(r, {
+      s.kind === "int" ? S.isInteger(e.data) || (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.invalid_type,
         expected: "integer",
         received: "float",
         message: s.message
-      }), n.dirty()) : s.kind === "min" ? (s.inclusive ? e.data < s.value : e.data <= s.value) && (r = this._getOrReturnCtx(e, r), p(r, {
+      }), n.dirty()) : s.kind === "min" ? (s.inclusive ? e.data < s.value : e.data <= s.value) && (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.too_small,
         minimum: s.value,
         type: "number",
         inclusive: s.inclusive,
         exact: !1,
         message: s.message
-      }), n.dirty()) : s.kind === "max" ? (s.inclusive ? e.data > s.value : e.data >= s.value) && (r = this._getOrReturnCtx(e, r), p(r, {
+      }), n.dirty()) : s.kind === "max" ? (s.inclusive ? e.data > s.value : e.data >= s.value) && (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.too_big,
         maximum: s.value,
         type: "number",
         inclusive: s.inclusive,
         exact: !1,
         message: s.message
-      }), n.dirty()) : s.kind === "multipleOf" ? Jt(e.data, s.value) !== 0 && (r = this._getOrReturnCtx(e, r), p(r, {
+      }), n.dirty()) : s.kind === "multipleOf" ? Xt(e.data, s.value) !== 0 && (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.not_multiple_of,
         multipleOf: s.value,
         message: s.message
-      }), n.dirty()) : s.kind === "finite" ? Number.isFinite(e.data) || (r = this._getOrReturnCtx(e, r), p(r, {
+      }), n.dirty()) : s.kind === "finite" ? Number.isFinite(e.data) || (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.not_finite,
         message: s.message
-      }), n.dirty()) : T.assertNever(s);
+      }), n.dirty()) : S.assertNever(s);
     return { status: n.value, value: e.data };
   }
   gte(e, t) {
-    return this.setLimit("min", e, !0, g.toString(t));
+    return this.setLimit("min", e, !0, v.toString(t));
   }
   gt(e, t) {
-    return this.setLimit("min", e, !1, g.toString(t));
+    return this.setLimit("min", e, !1, v.toString(t));
   }
   lte(e, t) {
-    return this.setLimit("max", e, !0, g.toString(t));
+    return this.setLimit("max", e, !0, v.toString(t));
   }
   lt(e, t) {
-    return this.setLimit("max", e, !1, g.toString(t));
+    return this.setLimit("max", e, !1, v.toString(t));
   }
-  setLimit(e, t, r, n) {
+  setLimit(e, t, a, n) {
     return new pe({
       ...this._def,
       checks: [
@@ -1428,8 +1513,8 @@ class pe extends N {
         {
           kind: e,
           value: t,
-          inclusive: r,
-          message: g.toString(n)
+          inclusive: a,
+          message: v.toString(n)
         }
       ]
     });
@@ -1443,7 +1528,7 @@ class pe extends N {
   int(e) {
     return this._addCheck({
       kind: "int",
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   positive(e) {
@@ -1451,7 +1536,7 @@ class pe extends N {
       kind: "min",
       value: 0,
       inclusive: !1,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   negative(e) {
@@ -1459,7 +1544,7 @@ class pe extends N {
       kind: "max",
       value: 0,
       inclusive: !1,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   nonpositive(e) {
@@ -1467,7 +1552,7 @@ class pe extends N {
       kind: "max",
       value: 0,
       inclusive: !0,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   nonnegative(e) {
@@ -1475,20 +1560,20 @@ class pe extends N {
       kind: "min",
       value: 0,
       inclusive: !0,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   multipleOf(e, t) {
     return this._addCheck({
       kind: "multipleOf",
       value: e,
-      message: g.toString(t)
+      message: v.toString(t)
     });
   }
   finite(e) {
     return this._addCheck({
       kind: "finite",
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   safe(e) {
@@ -1496,12 +1581,12 @@ class pe extends N {
       kind: "min",
       inclusive: !0,
       value: Number.MIN_SAFE_INTEGER,
-      message: g.toString(e)
+      message: v.toString(e)
     })._addCheck({
       kind: "max",
       inclusive: !0,
       value: Number.MAX_SAFE_INTEGER,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   get minValue() {
@@ -1517,23 +1602,23 @@ class pe extends N {
     return e;
   }
   get isInt() {
-    return !!this._def.checks.find((e) => e.kind === "int" || e.kind === "multipleOf" && T.isInteger(e.value));
+    return !!this._def.checks.find((e) => e.kind === "int" || e.kind === "multipleOf" && S.isInteger(e.value));
   }
   get isFinite() {
     let e = null, t = null;
-    for (const r of this._def.checks) {
-      if (r.kind === "finite" || r.kind === "int" || r.kind === "multipleOf")
+    for (const a of this._def.checks) {
+      if (a.kind === "finite" || a.kind === "int" || a.kind === "multipleOf")
         return !0;
-      r.kind === "min" ? (t === null || r.value > t) && (t = r.value) : r.kind === "max" && (e === null || r.value < e) && (e = r.value);
+      a.kind === "min" ? (t === null || a.value > t) && (t = a.value) : a.kind === "max" && (e === null || a.value < e) && (e = a.value);
     }
     return Number.isFinite(t) && Number.isFinite(e);
   }
 }
-pe.create = (a) => new pe({
+pe.create = (r) => new pe({
   checks: [],
-  typeName: w.ZodNumber,
-  coerce: a?.coerce || !1,
-  ...E(a)
+  typeName: b.ZodNumber,
+  coerce: r?.coerce || !1,
+  ...E(r)
 });
 class ye extends N {
   constructor() {
@@ -1546,51 +1631,51 @@ class ye extends N {
       } catch {
         return this._getInvalidInput(e);
       }
-    if (this._getType(e) !== m.bigint)
+    if (this._getType(e) !== g.bigint)
       return this._getInvalidInput(e);
-    let r;
-    const n = new B();
+    let a;
+    const n = new U();
     for (const s of this._def.checks)
-      s.kind === "min" ? (s.inclusive ? e.data < s.value : e.data <= s.value) && (r = this._getOrReturnCtx(e, r), p(r, {
+      s.kind === "min" ? (s.inclusive ? e.data < s.value : e.data <= s.value) && (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.too_small,
         type: "bigint",
         minimum: s.value,
         inclusive: s.inclusive,
         message: s.message
-      }), n.dirty()) : s.kind === "max" ? (s.inclusive ? e.data > s.value : e.data >= s.value) && (r = this._getOrReturnCtx(e, r), p(r, {
+      }), n.dirty()) : s.kind === "max" ? (s.inclusive ? e.data > s.value : e.data >= s.value) && (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.too_big,
         type: "bigint",
         maximum: s.value,
         inclusive: s.inclusive,
         message: s.message
-      }), n.dirty()) : s.kind === "multipleOf" ? e.data % s.value !== BigInt(0) && (r = this._getOrReturnCtx(e, r), p(r, {
+      }), n.dirty()) : s.kind === "multipleOf" ? e.data % s.value !== BigInt(0) && (a = this._getOrReturnCtx(e, a), p(a, {
         code: c.not_multiple_of,
         multipleOf: s.value,
         message: s.message
-      }), n.dirty()) : T.assertNever(s);
+      }), n.dirty()) : S.assertNever(s);
     return { status: n.value, value: e.data };
   }
   _getInvalidInput(e) {
     const t = this._getOrReturnCtx(e);
     return p(t, {
       code: c.invalid_type,
-      expected: m.bigint,
+      expected: g.bigint,
       received: t.parsedType
-    }), _;
+    }), w;
   }
   gte(e, t) {
-    return this.setLimit("min", e, !0, g.toString(t));
+    return this.setLimit("min", e, !0, v.toString(t));
   }
   gt(e, t) {
-    return this.setLimit("min", e, !1, g.toString(t));
+    return this.setLimit("min", e, !1, v.toString(t));
   }
   lte(e, t) {
-    return this.setLimit("max", e, !0, g.toString(t));
+    return this.setLimit("max", e, !0, v.toString(t));
   }
   lt(e, t) {
-    return this.setLimit("max", e, !1, g.toString(t));
+    return this.setLimit("max", e, !1, v.toString(t));
   }
-  setLimit(e, t, r, n) {
+  setLimit(e, t, a, n) {
     return new ye({
       ...this._def,
       checks: [
@@ -1598,8 +1683,8 @@ class ye extends N {
         {
           kind: e,
           value: t,
-          inclusive: r,
-          message: g.toString(n)
+          inclusive: a,
+          message: v.toString(n)
         }
       ]
     });
@@ -1615,7 +1700,7 @@ class ye extends N {
       kind: "min",
       value: BigInt(0),
       inclusive: !1,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   negative(e) {
@@ -1623,7 +1708,7 @@ class ye extends N {
       kind: "max",
       value: BigInt(0),
       inclusive: !1,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   nonpositive(e) {
@@ -1631,7 +1716,7 @@ class ye extends N {
       kind: "max",
       value: BigInt(0),
       inclusive: !0,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   nonnegative(e) {
@@ -1639,14 +1724,14 @@ class ye extends N {
       kind: "min",
       value: BigInt(0),
       inclusive: !0,
-      message: g.toString(e)
+      message: v.toString(e)
     });
   }
   multipleOf(e, t) {
     return this._addCheck({
       kind: "multipleOf",
       value: e,
-      message: g.toString(t)
+      message: v.toString(t)
     });
   }
   get minValue() {
@@ -1662,47 +1747,47 @@ class ye extends N {
     return e;
   }
 }
-ye.create = (a) => new ye({
+ye.create = (r) => new ye({
   checks: [],
-  typeName: w.ZodBigInt,
-  coerce: a?.coerce ?? !1,
-  ...E(a)
+  typeName: b.ZodBigInt,
+  coerce: r?.coerce ?? !1,
+  ...E(r)
 });
 class Qe extends N {
   _parse(e) {
-    if (this._def.coerce && (e.data = !!e.data), this._getType(e) !== m.boolean) {
-      const r = this._getOrReturnCtx(e);
-      return p(r, {
+    if (this._def.coerce && (e.data = !!e.data), this._getType(e) !== g.boolean) {
+      const a = this._getOrReturnCtx(e);
+      return p(a, {
         code: c.invalid_type,
-        expected: m.boolean,
-        received: r.parsedType
-      }), _;
+        expected: g.boolean,
+        received: a.parsedType
+      }), w;
     }
-    return W(e.data);
+    return F(e.data);
   }
 }
-Qe.create = (a) => new Qe({
-  typeName: w.ZodBoolean,
-  coerce: a?.coerce || !1,
-  ...E(a)
+Qe.create = (r) => new Qe({
+  typeName: b.ZodBoolean,
+  coerce: r?.coerce || !1,
+  ...E(r)
 });
-class Ne extends N {
+class Te extends N {
   _parse(e) {
-    if (this._def.coerce && (e.data = new Date(e.data)), this._getType(e) !== m.date) {
+    if (this._def.coerce && (e.data = new Date(e.data)), this._getType(e) !== g.date) {
       const s = this._getOrReturnCtx(e);
       return p(s, {
         code: c.invalid_type,
-        expected: m.date,
+        expected: g.date,
         received: s.parsedType
-      }), _;
+      }), w;
     }
     if (Number.isNaN(e.data.getTime())) {
       const s = this._getOrReturnCtx(e);
       return p(s, {
         code: c.invalid_date
-      }), _;
+      }), w;
     }
-    const r = new B();
+    const a = new U();
     let n;
     for (const s of this._def.checks)
       s.kind === "min" ? e.data.getTime() < s.value && (n = this._getOrReturnCtx(e, n), p(n, {
@@ -1712,21 +1797,21 @@ class Ne extends N {
         exact: !1,
         minimum: s.value,
         type: "date"
-      }), r.dirty()) : s.kind === "max" ? e.data.getTime() > s.value && (n = this._getOrReturnCtx(e, n), p(n, {
+      }), a.dirty()) : s.kind === "max" ? e.data.getTime() > s.value && (n = this._getOrReturnCtx(e, n), p(n, {
         code: c.too_big,
         message: s.message,
         inclusive: !0,
         exact: !1,
         maximum: s.value,
         type: "date"
-      }), r.dirty()) : T.assertNever(s);
+      }), a.dirty()) : S.assertNever(s);
     return {
-      status: r.value,
+      status: a.value,
       value: new Date(e.data.getTime())
     };
   }
   _addCheck(e) {
-    return new Ne({
+    return new Te({
       ...this._def,
       checks: [...this._def.checks, e]
     });
@@ -1735,14 +1820,14 @@ class Ne extends N {
     return this._addCheck({
       kind: "min",
       value: e.getTime(),
-      message: g.toString(t)
+      message: v.toString(t)
     });
   }
   max(e, t) {
     return this._addCheck({
       kind: "max",
       value: e.getTime(),
-      message: g.toString(t)
+      message: v.toString(t)
     });
   }
   get minDate() {
@@ -1758,138 +1843,138 @@ class Ne extends N {
     return e != null ? new Date(e) : null;
   }
 }
-Ne.create = (a) => new Ne({
+Te.create = (r) => new Te({
   checks: [],
-  coerce: a?.coerce || !1,
-  typeName: w.ZodDate,
-  ...E(a)
-});
-class Xe extends N {
-  _parse(e) {
-    if (this._getType(e) !== m.symbol) {
-      const r = this._getOrReturnCtx(e);
-      return p(r, {
-        code: c.invalid_type,
-        expected: m.symbol,
-        received: r.parsedType
-      }), _;
-    }
-    return W(e.data);
-  }
-}
-Xe.create = (a) => new Xe({
-  typeName: w.ZodSymbol,
-  ...E(a)
+  coerce: r?.coerce || !1,
+  typeName: b.ZodDate,
+  ...E(r)
 });
 class et extends N {
   _parse(e) {
-    if (this._getType(e) !== m.undefined) {
-      const r = this._getOrReturnCtx(e);
-      return p(r, {
+    if (this._getType(e) !== g.symbol) {
+      const a = this._getOrReturnCtx(e);
+      return p(a, {
         code: c.invalid_type,
-        expected: m.undefined,
-        received: r.parsedType
-      }), _;
+        expected: g.symbol,
+        received: a.parsedType
+      }), w;
     }
-    return W(e.data);
+    return F(e.data);
   }
 }
-et.create = (a) => new et({
-  typeName: w.ZodUndefined,
-  ...E(a)
+et.create = (r) => new et({
+  typeName: b.ZodSymbol,
+  ...E(r)
 });
 class tt extends N {
   _parse(e) {
-    if (this._getType(e) !== m.null) {
-      const r = this._getOrReturnCtx(e);
-      return p(r, {
+    if (this._getType(e) !== g.undefined) {
+      const a = this._getOrReturnCtx(e);
+      return p(a, {
         code: c.invalid_type,
-        expected: m.null,
-        received: r.parsedType
-      }), _;
+        expected: g.undefined,
+        received: a.parsedType
+      }), w;
     }
-    return W(e.data);
+    return F(e.data);
   }
 }
-tt.create = (a) => new tt({
-  typeName: w.ZodNull,
-  ...E(a)
+tt.create = (r) => new tt({
+  typeName: b.ZodUndefined,
+  ...E(r)
+});
+class rt extends N {
+  _parse(e) {
+    if (this._getType(e) !== g.null) {
+      const a = this._getOrReturnCtx(e);
+      return p(a, {
+        code: c.invalid_type,
+        expected: g.null,
+        received: a.parsedType
+      }), w;
+    }
+    return F(e.data);
+  }
+}
+rt.create = (r) => new rt({
+  typeName: b.ZodNull,
+  ...E(r)
 });
 class at extends N {
   constructor() {
     super(...arguments), this._any = !0;
   }
   _parse(e) {
-    return W(e.data);
+    return F(e.data);
   }
 }
-at.create = (a) => new at({
-  typeName: w.ZodAny,
-  ...E(a)
+at.create = (r) => new at({
+  typeName: b.ZodAny,
+  ...E(r)
 });
-class rt extends N {
+class nt extends N {
   constructor() {
     super(...arguments), this._unknown = !0;
   }
   _parse(e) {
-    return W(e.data);
+    return F(e.data);
   }
 }
-rt.create = (a) => new rt({
-  typeName: w.ZodUnknown,
-  ...E(a)
+nt.create = (r) => new nt({
+  typeName: b.ZodUnknown,
+  ...E(r)
 });
 class ie extends N {
   _parse(e) {
     const t = this._getOrReturnCtx(e);
     return p(t, {
       code: c.invalid_type,
-      expected: m.never,
+      expected: g.never,
       received: t.parsedType
-    }), _;
+    }), w;
   }
 }
-ie.create = (a) => new ie({
-  typeName: w.ZodNever,
-  ...E(a)
+ie.create = (r) => new ie({
+  typeName: b.ZodNever,
+  ...E(r)
 });
-class nt extends N {
+class st extends N {
   _parse(e) {
-    if (this._getType(e) !== m.undefined) {
-      const r = this._getOrReturnCtx(e);
-      return p(r, {
+    if (this._getType(e) !== g.undefined) {
+      const a = this._getOrReturnCtx(e);
+      return p(a, {
         code: c.invalid_type,
-        expected: m.void,
-        received: r.parsedType
-      }), _;
+        expected: g.void,
+        received: a.parsedType
+      }), w;
     }
-    return W(e.data);
+    return F(e.data);
   }
 }
-nt.create = (a) => new nt({
-  typeName: w.ZodVoid,
-  ...E(a)
+st.create = (r) => new st({
+  typeName: b.ZodVoid,
+  ...E(r)
 });
-class J extends N {
+class Y extends N {
   _parse(e) {
-    const { ctx: t, status: r } = this._processInputParams(e), n = this._def;
-    if (t.parsedType !== m.array)
+    const { ctx: t, status: a } = this._processInputParams(e), n = this._def;
+    if (t.parsedType !== g.array)
       return p(t, {
         code: c.invalid_type,
-        expected: m.array,
+        expected: g.array,
         received: t.parsedType
-      }), _;
+      }), w;
     if (n.exactLength !== null) {
-      const i = t.data.length > n.exactLength.value, o = t.data.length < n.exactLength.value;
-      (i || o) && (p(t, {
+      const i = t.data.length > n.exactLength.value, l = t.data.length < n.exactLength.value;
+      (i || l) && (p(t, {
         code: i ? c.too_big : c.too_small,
-        minimum: o ? n.exactLength.value : void 0,
+        minimum: l ? n.exactLength.value : void 0,
         maximum: i ? n.exactLength.value : void 0,
         type: "array",
         inclusive: !0,
         exact: !0,
         message: n.exactLength.message
-      }), r.dirty());
+      }), a.dirty());
     }
     if (n.minLength !== null && t.data.length < n.minLength.value && (p(t, {
       code: c.too_small,
@@ -1898,66 +1983,66 @@ class J extends N {
       inclusive: !0,
       exact: !1,
       message: n.minLength.message
-    }), r.dirty()), n.maxLength !== null && t.data.length > n.maxLength.value && (p(t, {
+    }), a.dirty()), n.maxLength !== null && t.data.length > n.maxLength.value && (p(t, {
       code: c.too_big,
       maximum: n.maxLength.value,
       type: "array",
       inclusive: !0,
       exact: !1,
       message: n.maxLength.message
-    }), r.dirty()), t.common.async)
-      return Promise.all([...t.data].map((i, o) => n.type._parseAsync(new se(t, i, t.path, o)))).then((i) => B.mergeArray(r, i));
-    const s = [...t.data].map((i, o) => n.type._parseSync(new se(t, i, t.path, o)));
-    return B.mergeArray(r, s);
+    }), a.dirty()), t.common.async)
+      return Promise.all([...t.data].map((i, l) => n.type._parseAsync(new se(t, i, t.path, l)))).then((i) => U.mergeArray(a, i));
+    const s = [...t.data].map((i, l) => n.type._parseSync(new se(t, i, t.path, l)));
+    return U.mergeArray(a, s);
   }
   get element() {
     return this._def.type;
   }
   min(e, t) {
-    return new J({
+    return new Y({
       ...this._def,
-      minLength: { value: e, message: g.toString(t) }
+      minLength: { value: e, message: v.toString(t) }
     });
   }
   max(e, t) {
-    return new J({
+    return new Y({
       ...this._def,
-      maxLength: { value: e, message: g.toString(t) }
+      maxLength: { value: e, message: v.toString(t) }
     });
   }
   length(e, t) {
-    return new J({
+    return new Y({
       ...this._def,
-      exactLength: { value: e, message: g.toString(t) }
+      exactLength: { value: e, message: v.toString(t) }
     });
   }
   nonempty(e) {
     return this.min(1, e);
   }
 }
-J.create = (a, e) => new J({
-  type: a,
+Y.create = (r, e) => new Y({
+  type: r,
   minLength: null,
   maxLength: null,
   exactLength: null,
-  typeName: w.ZodArray,
+  typeName: b.ZodArray,
   ...E(e)
 });
-function de(a) {
-  if (a instanceof L) {
+function de(r) {
+  if (r instanceof L) {
     const e = {};
-    for (const t in a.shape) {
-      const r = a.shape[t];
-      e[t] = ne.create(de(r));
+    for (const t in r.shape) {
+      const a = r.shape[t];
+      e[t] = ne.create(de(a));
     }
     return new L({
-      ...a._def,
+      ...r._def,
       shape: () => e
     });
-  } else return a instanceof J ? new J({
-    ...a._def,
-    type: de(a.element)
-  }) : a instanceof ne ? ne.create(de(a.unwrap())) : a instanceof me ? me.create(de(a.unwrap())) : a instanceof le ? le.create(a.items.map((e) => de(e))) : a;
+  } else return r instanceof Y ? new Y({
+    ...r._def,
+    type: de(r.element)
+  }) : r instanceof ne ? ne.create(de(r.unwrap())) : r instanceof he ? he.create(de(r.unwrap())) : r instanceof le ? le.create(r.items.map((e) => de(e))) : r;
 }
 class L extends N {
   constructor() {
@@ -1966,84 +2051,84 @@ class L extends N {
   _getCached() {
     if (this._cached !== null)
       return this._cached;
-    const e = this._def.shape(), t = T.objectKeys(e);
+    const e = this._def.shape(), t = S.objectKeys(e);
     return this._cached = { shape: e, keys: t }, this._cached;
   }
   _parse(e) {
-    if (this._getType(e) !== m.object) {
+    if (this._getType(e) !== g.object) {
       const d = this._getOrReturnCtx(e);
       return p(d, {
         code: c.invalid_type,
-        expected: m.object,
+        expected: g.object,
         received: d.parsedType
-      }), _;
+      }), w;
     }
-    const { status: r, ctx: n } = this._processInputParams(e), { shape: s, keys: i } = this._getCached(), o = [];
+    const { status: a, ctx: n } = this._processInputParams(e), { shape: s, keys: i } = this._getCached(), l = [];
     if (!(this._def.catchall instanceof ie && this._def.unknownKeys === "strip"))
       for (const d in n.data)
-        i.includes(d) || o.push(d);
+        i.includes(d) || l.push(d);
     const u = [];
     for (const d of i) {
-      const v = s[d], A = n.data[d];
+      const y = s[d], R = n.data[d];
       u.push({
         key: { status: "valid", value: d },
-        value: v._parse(new se(n, A, n.path, d)),
+        value: y._parse(new se(n, R, n.path, d)),
         alwaysSet: d in n.data
       });
     }
     if (this._def.catchall instanceof ie) {
       const d = this._def.unknownKeys;
       if (d === "passthrough")
-        for (const v of o)
+        for (const y of l)
           u.push({
-            key: { status: "valid", value: v },
-            value: { status: "valid", value: n.data[v] }
+            key: { status: "valid", value: y },
+            value: { status: "valid", value: n.data[y] }
           });
       else if (d === "strict")
-        o.length > 0 && (p(n, {
+        l.length > 0 && (p(n, {
           code: c.unrecognized_keys,
-          keys: o
-        }), r.dirty());
+          keys: l
+        }), a.dirty());
       else if (d !== "strip") throw new Error("Internal ZodObject error: invalid unknownKeys value.");
     } else {
       const d = this._def.catchall;
-      for (const v of o) {
-        const A = n.data[v];
+      for (const y of l) {
+        const R = n.data[y];
         u.push({
-          key: { status: "valid", value: v },
+          key: { status: "valid", value: y },
           value: d._parse(
-            new se(n, A, n.path, v)
+            new se(n, R, n.path, y)
             //, ctx.child(key), value, getParsedType(value)
           ),
-          alwaysSet: v in n.data
+          alwaysSet: y in n.data
         });
       }
     }
     return n.common.async ? Promise.resolve().then(async () => {
       const d = [];
-      for (const v of u) {
-        const A = await v.key, f = await v.value;
+      for (const y of u) {
+        const R = await y.key, j = await y.value;
         d.push({
-          key: A,
-          value: f,
-          alwaysSet: v.alwaysSet
+          key: R,
+          value: j,
+          alwaysSet: y.alwaysSet
         });
       }
       return d;
-    }).then((d) => B.mergeObjectSync(r, d)) : B.mergeObjectSync(r, u);
+    }).then((d) => U.mergeObjectSync(a, d)) : U.mergeObjectSync(a, u);
   }
   get shape() {
     return this._def.shape();
   }
   strict(e) {
-    return g.errToObj, new L({
+    return v.errToObj, new L({
       ...this._def,
       unknownKeys: "strict",
       ...e !== void 0 ? {
-        errorMap: (t, r) => {
-          const n = this._def.errorMap?.(t, r).message ?? r.defaultError;
+        errorMap: (t, a) => {
+          const n = this._def.errorMap?.(t, a).message ?? a.defaultError;
           return t.code === "unrecognized_keys" ? {
-            message: g.errToObj(e).message ?? n
+            message: v.errToObj(e).message ?? n
           } : {
             message: n
           };
@@ -2102,7 +2187,7 @@ class L extends N {
         ...this._def.shape(),
         ...e._def.shape()
       }),
-      typeName: w.ZodObject
+      typeName: b.ZodObject
     });
   }
   // merge<
@@ -2172,8 +2257,8 @@ class L extends N {
   }
   pick(e) {
     const t = {};
-    for (const r of T.objectKeys(e))
-      e[r] && this.shape[r] && (t[r] = this.shape[r]);
+    for (const a of S.objectKeys(e))
+      e[a] && this.shape[a] && (t[a] = this.shape[a]);
     return new L({
       ...this._def,
       shape: () => t
@@ -2181,8 +2266,8 @@ class L extends N {
   }
   omit(e) {
     const t = {};
-    for (const r of T.objectKeys(this.shape))
-      e[r] || (t[r] = this.shape[r]);
+    for (const a of S.objectKeys(this.shape))
+      e[a] || (t[a] = this.shape[a]);
     return new L({
       ...this._def,
       shape: () => t
@@ -2196,9 +2281,9 @@ class L extends N {
   }
   partial(e) {
     const t = {};
-    for (const r of T.objectKeys(this.shape)) {
-      const n = this.shape[r];
-      e && !e[r] ? t[r] = n : t[r] = n.optional();
+    for (const a of S.objectKeys(this.shape)) {
+      const n = this.shape[a];
+      e && !e[a] ? t[a] = n : t[a] = n.optional();
     }
     return new L({
       ...this._def,
@@ -2207,14 +2292,14 @@ class L extends N {
   }
   required(e) {
     const t = {};
-    for (const r of T.objectKeys(this.shape))
-      if (e && !e[r])
-        t[r] = this.shape[r];
+    for (const a of S.objectKeys(this.shape))
+      if (e && !e[a])
+        t[a] = this.shape[a];
       else {
-        let s = this.shape[r];
+        let s = this.shape[a];
         for (; s instanceof ne; )
           s = s._def.innerType;
-        t[r] = s;
+        t[a] = s;
       }
     return new L({
       ...this._def,
@@ -2222,48 +2307,48 @@ class L extends N {
     });
   }
   keyof() {
-    return ht(T.objectKeys(this.shape));
+    return gt(S.objectKeys(this.shape));
   }
 }
-L.create = (a, e) => new L({
-  shape: () => a,
+L.create = (r, e) => new L({
+  shape: () => r,
   unknownKeys: "strip",
   catchall: ie.create(),
-  typeName: w.ZodObject,
+  typeName: b.ZodObject,
   ...E(e)
 });
-L.strictCreate = (a, e) => new L({
-  shape: () => a,
+L.strictCreate = (r, e) => new L({
+  shape: () => r,
   unknownKeys: "strict",
   catchall: ie.create(),
-  typeName: w.ZodObject,
+  typeName: b.ZodObject,
   ...E(e)
 });
-L.lazycreate = (a, e) => new L({
-  shape: a,
+L.lazycreate = (r, e) => new L({
+  shape: r,
   unknownKeys: "strip",
   catchall: ie.create(),
-  typeName: w.ZodObject,
+  typeName: b.ZodObject,
   ...E(e)
 });
-class Te extends N {
+class Se extends N {
   _parse(e) {
-    const { ctx: t } = this._processInputParams(e), r = this._def.options;
+    const { ctx: t } = this._processInputParams(e), a = this._def.options;
     function n(s) {
-      for (const o of s)
-        if (o.result.status === "valid")
-          return o.result;
-      for (const o of s)
-        if (o.result.status === "dirty")
-          return t.common.issues.push(...o.ctx.common.issues), o.result;
-      const i = s.map((o) => new K(o.ctx.common.issues));
+      for (const l of s)
+        if (l.result.status === "valid")
+          return l.result;
+      for (const l of s)
+        if (l.result.status === "dirty")
+          return t.common.issues.push(...l.ctx.common.issues), l.result;
+      const i = s.map((l) => new X(l.ctx.common.issues));
       return p(t, {
         code: c.invalid_union,
         unionErrors: i
-      }), _;
+      }), w;
     }
     if (t.common.async)
-      return Promise.all(r.map(async (s) => {
+      return Promise.all(a.map(async (s) => {
         const i = {
           ...t,
           common: {
@@ -2284,7 +2369,7 @@ class Te extends N {
     {
       let s;
       const i = [];
-      for (const u of r) {
+      for (const u of a) {
         const d = {
           ...t,
           common: {
@@ -2292,126 +2377,126 @@ class Te extends N {
             issues: []
           },
           parent: null
-        }, v = u._parseSync({
+        }, y = u._parseSync({
           data: t.data,
           path: t.path,
           parent: d
         });
-        if (v.status === "valid")
-          return v;
-        v.status === "dirty" && !s && (s = { result: v, ctx: d }), d.common.issues.length && i.push(d.common.issues);
+        if (y.status === "valid")
+          return y;
+        y.status === "dirty" && !s && (s = { result: y, ctx: d }), d.common.issues.length && i.push(d.common.issues);
       }
       if (s)
         return t.common.issues.push(...s.ctx.common.issues), s.result;
-      const o = i.map((u) => new K(u));
+      const l = i.map((u) => new X(u));
       return p(t, {
         code: c.invalid_union,
-        unionErrors: o
-      }), _;
+        unionErrors: l
+      }), w;
     }
   }
   get options() {
     return this._def.options;
   }
 }
-Te.create = (a, e) => new Te({
-  options: a,
-  typeName: w.ZodUnion,
+Se.create = (r, e) => new Se({
+  options: r,
+  typeName: b.ZodUnion,
   ...E(e)
 });
-function je(a, e) {
-  const t = te(a), r = te(e);
-  if (a === e)
-    return { valid: !0, data: a };
-  if (t === m.object && r === m.object) {
-    const n = T.objectKeys(e), s = T.objectKeys(a).filter((o) => n.indexOf(o) !== -1), i = { ...a, ...e };
-    for (const o of s) {
-      const u = je(a[o], e[o]);
+function De(r, e) {
+  const t = te(r), a = te(e);
+  if (r === e)
+    return { valid: !0, data: r };
+  if (t === g.object && a === g.object) {
+    const n = S.objectKeys(e), s = S.objectKeys(r).filter((l) => n.indexOf(l) !== -1), i = { ...r, ...e };
+    for (const l of s) {
+      const u = De(r[l], e[l]);
       if (!u.valid)
         return { valid: !1 };
-      i[o] = u.data;
+      i[l] = u.data;
     }
     return { valid: !0, data: i };
-  } else if (t === m.array && r === m.array) {
-    if (a.length !== e.length)
+  } else if (t === g.array && a === g.array) {
+    if (r.length !== e.length)
       return { valid: !1 };
     const n = [];
-    for (let s = 0; s < a.length; s++) {
-      const i = a[s], o = e[s], u = je(i, o);
+    for (let s = 0; s < r.length; s++) {
+      const i = r[s], l = e[s], u = De(i, l);
       if (!u.valid)
         return { valid: !1 };
       n.push(u.data);
     }
     return { valid: !0, data: n };
-  } else return t === m.date && r === m.date && +a == +e ? { valid: !0, data: a } : { valid: !1 };
+  } else return t === g.date && a === g.date && +r == +e ? { valid: !0, data: r } : { valid: !1 };
 }
 class Ae extends N {
   _parse(e) {
-    const { status: t, ctx: r } = this._processInputParams(e), n = (s, i) => {
-      if (Ye(s) || Ye(i))
-        return _;
-      const o = je(s.value, i.value);
-      return o.valid ? ((Ge(s) || Ge(i)) && t.dirty(), { status: t.value, value: o.data }) : (p(r, {
+    const { status: t, ctx: a } = this._processInputParams(e), n = (s, i) => {
+      if (Ge(s) || Ge(i))
+        return w;
+      const l = De(s.value, i.value);
+      return l.valid ? ((Ke(s) || Ke(i)) && t.dirty(), { status: t.value, value: l.data }) : (p(a, {
         code: c.invalid_intersection_types
-      }), _);
+      }), w);
     };
-    return r.common.async ? Promise.all([
+    return a.common.async ? Promise.all([
       this._def.left._parseAsync({
-        data: r.data,
-        path: r.path,
-        parent: r
+        data: a.data,
+        path: a.path,
+        parent: a
       }),
       this._def.right._parseAsync({
-        data: r.data,
-        path: r.path,
-        parent: r
+        data: a.data,
+        path: a.path,
+        parent: a
       })
     ]).then(([s, i]) => n(s, i)) : n(this._def.left._parseSync({
-      data: r.data,
-      path: r.path,
-      parent: r
+      data: a.data,
+      path: a.path,
+      parent: a
     }), this._def.right._parseSync({
-      data: r.data,
-      path: r.path,
-      parent: r
+      data: a.data,
+      path: a.path,
+      parent: a
     }));
   }
 }
-Ae.create = (a, e, t) => new Ae({
-  left: a,
+Ae.create = (r, e, t) => new Ae({
+  left: r,
   right: e,
-  typeName: w.ZodIntersection,
+  typeName: b.ZodIntersection,
   ...E(t)
 });
 class le extends N {
   _parse(e) {
-    const { status: t, ctx: r } = this._processInputParams(e);
-    if (r.parsedType !== m.array)
-      return p(r, {
+    const { status: t, ctx: a } = this._processInputParams(e);
+    if (a.parsedType !== g.array)
+      return p(a, {
         code: c.invalid_type,
-        expected: m.array,
-        received: r.parsedType
-      }), _;
-    if (r.data.length < this._def.items.length)
-      return p(r, {
+        expected: g.array,
+        received: a.parsedType
+      }), w;
+    if (a.data.length < this._def.items.length)
+      return p(a, {
         code: c.too_small,
         minimum: this._def.items.length,
         inclusive: !0,
         exact: !1,
         type: "array"
-      }), _;
-    !this._def.rest && r.data.length > this._def.items.length && (p(r, {
+      }), w;
+    !this._def.rest && a.data.length > this._def.items.length && (p(a, {
       code: c.too_big,
       maximum: this._def.items.length,
       inclusive: !0,
       exact: !1,
       type: "array"
     }), t.dirty());
-    const s = [...r.data].map((i, o) => {
-      const u = this._def.items[o] || this._def.rest;
-      return u ? u._parse(new se(r, i, r.path, o)) : null;
+    const s = [...a.data].map((i, l) => {
+      const u = this._def.items[l] || this._def.rest;
+      return u ? u._parse(new se(a, i, a.path, l)) : null;
     }).filter((i) => !!i);
-    return r.common.async ? Promise.all(s).then((i) => B.mergeArray(t, i)) : B.mergeArray(t, s);
+    return a.common.async ? Promise.all(s).then((i) => U.mergeArray(t, i)) : U.mergeArray(t, s);
   }
   get items() {
     return this._def.items;
@@ -2423,17 +2508,17 @@ class le extends N {
     });
   }
 }
-le.create = (a, e) => {
-  if (!Array.isArray(a))
+le.create = (r, e) => {
+  if (!Array.isArray(r))
     throw new Error("You must pass an array of schemas to z.tuple([ ... ])");
   return new le({
-    items: a,
-    typeName: w.ZodTuple,
+    items: r,
+    typeName: b.ZodTuple,
     rest: null,
     ...E(e)
   });
 };
-class st extends N {
+class it extends N {
   get keySchema() {
     return this._def.keyType;
   }
@@ -2441,64 +2526,64 @@ class st extends N {
     return this._def.valueType;
   }
   _parse(e) {
-    const { status: t, ctx: r } = this._processInputParams(e);
-    if (r.parsedType !== m.map)
-      return p(r, {
+    const { status: t, ctx: a } = this._processInputParams(e);
+    if (a.parsedType !== g.map)
+      return p(a, {
         code: c.invalid_type,
-        expected: m.map,
-        received: r.parsedType
-      }), _;
-    const n = this._def.keyType, s = this._def.valueType, i = [...r.data.entries()].map(([o, u], d) => ({
-      key: n._parse(new se(r, o, r.path, [d, "key"])),
-      value: s._parse(new se(r, u, r.path, [d, "value"]))
+        expected: g.map,
+        received: a.parsedType
+      }), w;
+    const n = this._def.keyType, s = this._def.valueType, i = [...a.data.entries()].map(([l, u], d) => ({
+      key: n._parse(new se(a, l, a.path, [d, "key"])),
+      value: s._parse(new se(a, u, a.path, [d, "value"]))
     }));
-    if (r.common.async) {
-      const o = /* @__PURE__ */ new Map();
+    if (a.common.async) {
+      const l = /* @__PURE__ */ new Map();
       return Promise.resolve().then(async () => {
         for (const u of i) {
-          const d = await u.key, v = await u.value;
-          if (d.status === "aborted" || v.status === "aborted")
-            return _;
-          (d.status === "dirty" || v.status === "dirty") && t.dirty(), o.set(d.value, v.value);
+          const d = await u.key, y = await u.value;
+          if (d.status === "aborted" || y.status === "aborted")
+            return w;
+          (d.status === "dirty" || y.status === "dirty") && t.dirty(), l.set(d.value, y.value);
         }
-        return { status: t.value, value: o };
+        return { status: t.value, value: l };
       });
     } else {
-      const o = /* @__PURE__ */ new Map();
+      const l = /* @__PURE__ */ new Map();
       for (const u of i) {
-        const d = u.key, v = u.value;
-        if (d.status === "aborted" || v.status === "aborted")
-          return _;
-        (d.status === "dirty" || v.status === "dirty") && t.dirty(), o.set(d.value, v.value);
+        const d = u.key, y = u.value;
+        if (d.status === "aborted" || y.status === "aborted")
+          return w;
+        (d.status === "dirty" || y.status === "dirty") && t.dirty(), l.set(d.value, y.value);
       }
-      return { status: t.value, value: o };
+      return { status: t.value, value: l };
     }
   }
 }
-st.create = (a, e, t) => new st({
+it.create = (r, e, t) => new it({
   valueType: e,
-  keyType: a,
-  typeName: w.ZodMap,
+  keyType: r,
+  typeName: b.ZodMap,
   ...E(t)
 });
 class xe extends N {
   _parse(e) {
-    const { status: t, ctx: r } = this._processInputParams(e);
-    if (r.parsedType !== m.set)
-      return p(r, {
+    const { status: t, ctx: a } = this._processInputParams(e);
+    if (a.parsedType !== g.set)
+      return p(a, {
         code: c.invalid_type,
-        expected: m.set,
-        received: r.parsedType
-      }), _;
+        expected: g.set,
+        received: a.parsedType
+      }), w;
     const n = this._def;
-    n.minSize !== null && r.data.size < n.minSize.value && (p(r, {
+    n.minSize !== null && a.data.size < n.minSize.value && (p(a, {
       code: c.too_small,
       minimum: n.minSize.value,
       type: "set",
       inclusive: !0,
       exact: !1,
       message: n.minSize.message
-    }), t.dirty()), n.maxSize !== null && r.data.size > n.maxSize.value && (p(r, {
+    }), t.dirty()), n.maxSize !== null && a.data.size > n.maxSize.value && (p(a, {
       code: c.too_big,
       maximum: n.maxSize.value,
       type: "set",
@@ -2509,26 +2594,26 @@ class xe extends N {
     const s = this._def.valueType;
     function i(u) {
       const d = /* @__PURE__ */ new Set();
-      for (const v of u) {
-        if (v.status === "aborted")
-          return _;
-        v.status === "dirty" && t.dirty(), d.add(v.value);
+      for (const y of u) {
+        if (y.status === "aborted")
+          return w;
+        y.status === "dirty" && t.dirty(), d.add(y.value);
       }
       return { status: t.value, value: d };
     }
-    const o = [...r.data.values()].map((u, d) => s._parse(new se(r, u, r.path, d)));
-    return r.common.async ? Promise.all(o).then((u) => i(u)) : i(o);
+    const l = [...a.data.values()].map((u, d) => s._parse(new se(a, u, a.path, d)));
+    return a.common.async ? Promise.all(l).then((u) => i(u)) : i(l);
   }
   min(e, t) {
     return new xe({
       ...this._def,
-      minSize: { value: e, message: g.toString(t) }
+      minSize: { value: e, message: v.toString(t) }
     });
   }
   max(e, t) {
     return new xe({
       ...this._def,
-      maxSize: { value: e, message: g.toString(t) }
+      maxSize: { value: e, message: v.toString(t) }
     });
   }
   size(e, t) {
@@ -2538,14 +2623,14 @@ class xe extends N {
     return this.min(1, e);
   }
 }
-xe.create = (a, e) => new xe({
-  valueType: a,
+xe.create = (r, e) => new xe({
+  valueType: r,
   minSize: null,
   maxSize: null,
-  typeName: w.ZodSet,
+  typeName: b.ZodSet,
   ...E(e)
 });
-class it extends N {
+class ot extends N {
   get schema() {
     return this._def.getter();
   }
@@ -2554,12 +2639,12 @@ class it extends N {
     return this._def.getter()._parse({ data: t.data, path: t.path, parent: t });
   }
 }
-it.create = (a, e) => new it({
-  getter: a,
-  typeName: w.ZodLazy,
+ot.create = (r, e) => new ot({
+  getter: r,
+  typeName: b.ZodLazy,
   ...E(e)
 });
-class ot extends N {
+class lt extends N {
   _parse(e) {
     if (e.data !== this._def.value) {
       const t = this._getOrReturnCtx(e);
@@ -2567,7 +2652,7 @@ class ot extends N {
         received: t.data,
         code: c.invalid_literal,
         expected: this._def.value
-      }), _;
+      }), w;
     }
     return { status: "valid", value: e.data };
   }
@@ -2575,37 +2660,37 @@ class ot extends N {
     return this._def.value;
   }
 }
-ot.create = (a, e) => new ot({
-  value: a,
-  typeName: w.ZodLiteral,
+lt.create = (r, e) => new lt({
+  value: r,
+  typeName: b.ZodLiteral,
   ...E(e)
 });
-function ht(a, e) {
+function gt(r, e) {
   return new fe({
-    values: a,
-    typeName: w.ZodEnum,
+    values: r,
+    typeName: b.ZodEnum,
     ...E(e)
   });
 }
 class fe extends N {
   _parse(e) {
     if (typeof e.data != "string") {
-      const t = this._getOrReturnCtx(e), r = this._def.values;
+      const t = this._getOrReturnCtx(e), a = this._def.values;
       return p(t, {
-        expected: T.joinValues(r),
+        expected: S.joinValues(a),
         received: t.parsedType,
         code: c.invalid_type
-      }), _;
+      }), w;
     }
     if (this._cache || (this._cache = new Set(this._def.values)), !this._cache.has(e.data)) {
-      const t = this._getOrReturnCtx(e), r = this._def.values;
+      const t = this._getOrReturnCtx(e), a = this._def.values;
       return p(t, {
         received: t.data,
         code: c.invalid_enum_value,
-        options: r
-      }), _;
+        options: a
+      }), w;
     }
-    return W(e.data);
+    return F(e.data);
   }
   get options() {
     return this._def.values;
@@ -2635,191 +2720,191 @@ class fe extends N {
     });
   }
   exclude(e, t = this._def) {
-    return fe.create(this.options.filter((r) => !e.includes(r)), {
+    return fe.create(this.options.filter((a) => !e.includes(a)), {
       ...this._def,
       ...t
     });
   }
 }
-fe.create = ht;
-class lt extends N {
+fe.create = gt;
+class ct extends N {
   _parse(e) {
-    const t = T.getValidEnumValues(this._def.values), r = this._getOrReturnCtx(e);
-    if (r.parsedType !== m.string && r.parsedType !== m.number) {
-      const n = T.objectValues(t);
-      return p(r, {
-        expected: T.joinValues(n),
-        received: r.parsedType,
+    const t = S.getValidEnumValues(this._def.values), a = this._getOrReturnCtx(e);
+    if (a.parsedType !== g.string && a.parsedType !== g.number) {
+      const n = S.objectValues(t);
+      return p(a, {
+        expected: S.joinValues(n),
+        received: a.parsedType,
         code: c.invalid_type
-      }), _;
+      }), w;
     }
-    if (this._cache || (this._cache = new Set(T.getValidEnumValues(this._def.values))), !this._cache.has(e.data)) {
-      const n = T.objectValues(t);
-      return p(r, {
-        received: r.data,
+    if (this._cache || (this._cache = new Set(S.getValidEnumValues(this._def.values))), !this._cache.has(e.data)) {
+      const n = S.objectValues(t);
+      return p(a, {
+        received: a.data,
         code: c.invalid_enum_value,
         options: n
-      }), _;
+      }), w;
     }
-    return W(e.data);
+    return F(e.data);
   }
   get enum() {
     return this._def.values;
   }
 }
-lt.create = (a, e) => new lt({
-  values: a,
-  typeName: w.ZodNativeEnum,
+ct.create = (r, e) => new ct({
+  values: r,
+  typeName: b.ZodNativeEnum,
   ...E(e)
 });
-class Se extends N {
+class Re extends N {
   unwrap() {
     return this._def.type;
   }
   _parse(e) {
     const { ctx: t } = this._processInputParams(e);
-    if (t.parsedType !== m.promise && t.common.async === !1)
+    if (t.parsedType !== g.promise && t.common.async === !1)
       return p(t, {
         code: c.invalid_type,
-        expected: m.promise,
+        expected: g.promise,
         received: t.parsedType
-      }), _;
-    const r = t.parsedType === m.promise ? t.data : Promise.resolve(t.data);
-    return W(r.then((n) => this._def.type.parseAsync(n, {
+      }), w;
+    const a = t.parsedType === g.promise ? t.data : Promise.resolve(t.data);
+    return F(a.then((n) => this._def.type.parseAsync(n, {
       path: t.path,
       errorMap: t.common.contextualErrorMap
     })));
   }
 }
-Se.create = (a, e) => new Se({
-  type: a,
-  typeName: w.ZodPromise,
+Re.create = (r, e) => new Re({
+  type: r,
+  typeName: b.ZodPromise,
   ...E(e)
 });
-class he extends N {
+class me extends N {
   innerType() {
     return this._def.schema;
   }
   sourceType() {
-    return this._def.schema._def.typeName === w.ZodEffects ? this._def.schema.sourceType() : this._def.schema;
+    return this._def.schema._def.typeName === b.ZodEffects ? this._def.schema.sourceType() : this._def.schema;
   }
   _parse(e) {
-    const { status: t, ctx: r } = this._processInputParams(e), n = this._def.effect || null, s = {
+    const { status: t, ctx: a } = this._processInputParams(e), n = this._def.effect || null, s = {
       addIssue: (i) => {
-        p(r, i), i.fatal ? t.abort() : t.dirty();
+        p(a, i), i.fatal ? t.abort() : t.dirty();
       },
       get path() {
-        return r.path;
+        return a.path;
       }
     };
     if (s.addIssue = s.addIssue.bind(s), n.type === "preprocess") {
-      const i = n.transform(r.data, s);
-      if (r.common.async)
-        return Promise.resolve(i).then(async (o) => {
+      const i = n.transform(a.data, s);
+      if (a.common.async)
+        return Promise.resolve(i).then(async (l) => {
           if (t.value === "aborted")
-            return _;
+            return w;
           const u = await this._def.schema._parseAsync({
-            data: o,
-            path: r.path,
-            parent: r
+            data: l,
+            path: a.path,
+            parent: a
           });
-          return u.status === "aborted" ? _ : u.status === "dirty" || t.value === "dirty" ? ve(u.value) : u;
+          return u.status === "aborted" ? w : u.status === "dirty" || t.value === "dirty" ? ve(u.value) : u;
         });
       {
         if (t.value === "aborted")
-          return _;
-        const o = this._def.schema._parseSync({
+          return w;
+        const l = this._def.schema._parseSync({
           data: i,
-          path: r.path,
-          parent: r
+          path: a.path,
+          parent: a
         });
-        return o.status === "aborted" ? _ : o.status === "dirty" || t.value === "dirty" ? ve(o.value) : o;
+        return l.status === "aborted" ? w : l.status === "dirty" || t.value === "dirty" ? ve(l.value) : l;
       }
     }
     if (n.type === "refinement") {
-      const i = (o) => {
-        const u = n.refinement(o, s);
-        if (r.common.async)
+      const i = (l) => {
+        const u = n.refinement(l, s);
+        if (a.common.async)
           return Promise.resolve(u);
         if (u instanceof Promise)
           throw new Error("Async refinement encountered during synchronous parse operation. Use .parseAsync instead.");
-        return o;
+        return l;
       };
-      if (r.common.async === !1) {
-        const o = this._def.schema._parseSync({
-          data: r.data,
-          path: r.path,
-          parent: r
+      if (a.common.async === !1) {
+        const l = this._def.schema._parseSync({
+          data: a.data,
+          path: a.path,
+          parent: a
         });
-        return o.status === "aborted" ? _ : (o.status === "dirty" && t.dirty(), i(o.value), { status: t.value, value: o.value });
+        return l.status === "aborted" ? w : (l.status === "dirty" && t.dirty(), i(l.value), { status: t.value, value: l.value });
       } else
-        return this._def.schema._parseAsync({ data: r.data, path: r.path, parent: r }).then((o) => o.status === "aborted" ? _ : (o.status === "dirty" && t.dirty(), i(o.value).then(() => ({ status: t.value, value: o.value }))));
+        return this._def.schema._parseAsync({ data: a.data, path: a.path, parent: a }).then((l) => l.status === "aborted" ? w : (l.status === "dirty" && t.dirty(), i(l.value).then(() => ({ status: t.value, value: l.value }))));
     }
     if (n.type === "transform")
-      if (r.common.async === !1) {
+      if (a.common.async === !1) {
         const i = this._def.schema._parseSync({
-          data: r.data,
-          path: r.path,
-          parent: r
+          data: a.data,
+          path: a.path,
+          parent: a
         });
         if (!ue(i))
-          return _;
-        const o = n.transform(i.value, s);
-        if (o instanceof Promise)
+          return w;
+        const l = n.transform(i.value, s);
+        if (l instanceof Promise)
           throw new Error("Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.");
-        return { status: t.value, value: o };
+        return { status: t.value, value: l };
       } else
-        return this._def.schema._parseAsync({ data: r.data, path: r.path, parent: r }).then((i) => ue(i) ? Promise.resolve(n.transform(i.value, s)).then((o) => ({
+        return this._def.schema._parseAsync({ data: a.data, path: a.path, parent: a }).then((i) => ue(i) ? Promise.resolve(n.transform(i.value, s)).then((l) => ({
           status: t.value,
-          value: o
-        })) : _);
-    T.assertNever(n);
+          value: l
+        })) : w);
+    S.assertNever(n);
   }
 }
-he.create = (a, e, t) => new he({
-  schema: a,
-  typeName: w.ZodEffects,
+me.create = (r, e, t) => new me({
+  schema: r,
+  typeName: b.ZodEffects,
   effect: e,
   ...E(t)
 });
-he.createWithPreprocess = (a, e, t) => new he({
+me.createWithPreprocess = (r, e, t) => new me({
   schema: e,
-  effect: { type: "preprocess", transform: a },
-  typeName: w.ZodEffects,
+  effect: { type: "preprocess", transform: r },
+  typeName: b.ZodEffects,
   ...E(t)
 });
 class ne extends N {
   _parse(e) {
-    return this._getType(e) === m.undefined ? W(void 0) : this._def.innerType._parse(e);
+    return this._getType(e) === g.undefined ? F(void 0) : this._def.innerType._parse(e);
   }
   unwrap() {
     return this._def.innerType;
   }
 }
-ne.create = (a, e) => new ne({
-  innerType: a,
-  typeName: w.ZodOptional,
+ne.create = (r, e) => new ne({
+  innerType: r,
+  typeName: b.ZodOptional,
   ...E(e)
 });
-class me extends N {
+class he extends N {
   _parse(e) {
-    return this._getType(e) === m.null ? W(null) : this._def.innerType._parse(e);
+    return this._getType(e) === g.null ? F(null) : this._def.innerType._parse(e);
   }
   unwrap() {
     return this._def.innerType;
   }
 }
-me.create = (a, e) => new me({
-  innerType: a,
-  typeName: w.ZodNullable,
+he.create = (r, e) => new he({
+  innerType: r,
+  typeName: b.ZodNullable,
   ...E(e)
 });
-class De extends N {
+class Pe extends N {
   _parse(e) {
     const { ctx: t } = this._processInputParams(e);
-    let r = t.data;
-    return t.parsedType === m.undefined && (r = this._def.defaultValue()), this._def.innerType._parse({
-      data: r,
+    let a = t.data;
+    return t.parsedType === g.undefined && (a = this._def.defaultValue()), this._def.innerType._parse({
+      data: a,
       path: t.path,
       parent: t
     });
@@ -2828,42 +2913,42 @@ class De extends N {
     return this._def.innerType;
   }
 }
-De.create = (a, e) => new De({
-  innerType: a,
-  typeName: w.ZodDefault,
+Pe.create = (r, e) => new Pe({
+  innerType: r,
+  typeName: b.ZodDefault,
   defaultValue: typeof e.default == "function" ? e.default : () => e.default,
   ...E(e)
 });
-class $e extends N {
+class Le extends N {
   _parse(e) {
-    const { ctx: t } = this._processInputParams(e), r = {
+    const { ctx: t } = this._processInputParams(e), a = {
       ...t,
       common: {
         ...t.common,
         issues: []
       }
     }, n = this._def.innerType._parse({
-      data: r.data,
-      path: r.path,
+      data: a.data,
+      path: a.path,
       parent: {
-        ...r
+        ...a
       }
     });
-    return Ce(n) ? n.then((s) => ({
+    return Ne(n) ? n.then((s) => ({
       status: "valid",
       value: s.status === "valid" ? s.value : this._def.catchValue({
         get error() {
-          return new K(r.common.issues);
+          return new X(a.common.issues);
         },
-        input: r.data
+        input: a.data
       })
     })) : {
       status: "valid",
       value: n.status === "valid" ? n.value : this._def.catchValue({
         get error() {
-          return new K(r.common.issues);
+          return new X(a.common.issues);
         },
-        input: r.data
+        input: a.data
       })
     };
   }
@@ -2871,34 +2956,34 @@ class $e extends N {
     return this._def.innerType;
   }
 }
-$e.create = (a, e) => new $e({
-  innerType: a,
-  typeName: w.ZodCatch,
+Le.create = (r, e) => new Le({
+  innerType: r,
+  typeName: b.ZodCatch,
   catchValue: typeof e.catch == "function" ? e.catch : () => e.catch,
   ...E(e)
 });
-class ct extends N {
+class dt extends N {
   _parse(e) {
-    if (this._getType(e) !== m.nan) {
-      const r = this._getOrReturnCtx(e);
-      return p(r, {
+    if (this._getType(e) !== g.nan) {
+      const a = this._getOrReturnCtx(e);
+      return p(a, {
         code: c.invalid_type,
-        expected: m.nan,
-        received: r.parsedType
-      }), _;
+        expected: g.nan,
+        received: a.parsedType
+      }), w;
     }
     return { status: "valid", value: e.data };
   }
 }
-ct.create = (a) => new ct({
-  typeName: w.ZodNaN,
-  ...E(a)
+dt.create = (r) => new dt({
+  typeName: b.ZodNaN,
+  ...E(r)
 });
-class Yt extends N {
+class Qt extends N {
   _parse(e) {
-    const { ctx: t } = this._processInputParams(e), r = t.data;
+    const { ctx: t } = this._processInputParams(e), a = t.data;
     return this._def.type._parse({
-      data: r,
+      data: a,
       path: t.path,
       parent: t
     });
@@ -2907,114 +2992,114 @@ class Yt extends N {
     return this._def.type;
   }
 }
-class Me extends N {
+class Be extends N {
   _parse(e) {
-    const { status: t, ctx: r } = this._processInputParams(e);
-    if (r.common.async)
+    const { status: t, ctx: a } = this._processInputParams(e);
+    if (a.common.async)
       return (async () => {
         const s = await this._def.in._parseAsync({
-          data: r.data,
-          path: r.path,
-          parent: r
+          data: a.data,
+          path: a.path,
+          parent: a
         });
-        return s.status === "aborted" ? _ : s.status === "dirty" ? (t.dirty(), ve(s.value)) : this._def.out._parseAsync({
+        return s.status === "aborted" ? w : s.status === "dirty" ? (t.dirty(), ve(s.value)) : this._def.out._parseAsync({
           data: s.value,
-          path: r.path,
-          parent: r
+          path: a.path,
+          parent: a
         });
       })();
     {
       const n = this._def.in._parseSync({
-        data: r.data,
-        path: r.path,
-        parent: r
+        data: a.data,
+        path: a.path,
+        parent: a
       });
-      return n.status === "aborted" ? _ : n.status === "dirty" ? (t.dirty(), {
+      return n.status === "aborted" ? w : n.status === "dirty" ? (t.dirty(), {
         status: "dirty",
         value: n.value
       }) : this._def.out._parseSync({
         data: n.value,
-        path: r.path,
-        parent: r
+        path: a.path,
+        parent: a
       });
     }
   }
   static create(e, t) {
-    return new Me({
+    return new Be({
       in: e,
       out: t,
-      typeName: w.ZodPipeline
+      typeName: b.ZodPipeline
     });
   }
 }
-class Pe extends N {
+class ze extends N {
   _parse(e) {
-    const t = this._def.innerType._parse(e), r = (n) => (ue(n) && (n.value = Object.freeze(n.value)), n);
-    return Ce(t) ? t.then((n) => r(n)) : r(t);
+    const t = this._def.innerType._parse(e), a = (n) => (ue(n) && (n.value = Object.freeze(n.value)), n);
+    return Ne(t) ? t.then((n) => a(n)) : a(t);
   }
   unwrap() {
     return this._def.innerType;
   }
 }
-Pe.create = (a, e) => new Pe({
-  innerType: a,
-  typeName: w.ZodReadonly,
+ze.create = (r, e) => new ze({
+  innerType: r,
+  typeName: b.ZodReadonly,
   ...E(e)
 });
-var w;
-(function(a) {
-  a.ZodString = "ZodString", a.ZodNumber = "ZodNumber", a.ZodNaN = "ZodNaN", a.ZodBigInt = "ZodBigInt", a.ZodBoolean = "ZodBoolean", a.ZodDate = "ZodDate", a.ZodSymbol = "ZodSymbol", a.ZodUndefined = "ZodUndefined", a.ZodNull = "ZodNull", a.ZodAny = "ZodAny", a.ZodUnknown = "ZodUnknown", a.ZodNever = "ZodNever", a.ZodVoid = "ZodVoid", a.ZodArray = "ZodArray", a.ZodObject = "ZodObject", a.ZodUnion = "ZodUnion", a.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", a.ZodIntersection = "ZodIntersection", a.ZodTuple = "ZodTuple", a.ZodRecord = "ZodRecord", a.ZodMap = "ZodMap", a.ZodSet = "ZodSet", a.ZodFunction = "ZodFunction", a.ZodLazy = "ZodLazy", a.ZodLiteral = "ZodLiteral", a.ZodEnum = "ZodEnum", a.ZodEffects = "ZodEffects", a.ZodNativeEnum = "ZodNativeEnum", a.ZodOptional = "ZodOptional", a.ZodNullable = "ZodNullable", a.ZodDefault = "ZodDefault", a.ZodCatch = "ZodCatch", a.ZodPromise = "ZodPromise", a.ZodBranded = "ZodBranded", a.ZodPipeline = "ZodPipeline", a.ZodReadonly = "ZodReadonly";
-})(w || (w = {}));
-const ee = re.create, Gt = pe.create;
+var b;
+(function(r) {
+  r.ZodString = "ZodString", r.ZodNumber = "ZodNumber", r.ZodNaN = "ZodNaN", r.ZodBigInt = "ZodBigInt", r.ZodBoolean = "ZodBoolean", r.ZodDate = "ZodDate", r.ZodSymbol = "ZodSymbol", r.ZodUndefined = "ZodUndefined", r.ZodNull = "ZodNull", r.ZodAny = "ZodAny", r.ZodUnknown = "ZodUnknown", r.ZodNever = "ZodNever", r.ZodVoid = "ZodVoid", r.ZodArray = "ZodArray", r.ZodObject = "ZodObject", r.ZodUnion = "ZodUnion", r.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", r.ZodIntersection = "ZodIntersection", r.ZodTuple = "ZodTuple", r.ZodRecord = "ZodRecord", r.ZodMap = "ZodMap", r.ZodSet = "ZodSet", r.ZodFunction = "ZodFunction", r.ZodLazy = "ZodLazy", r.ZodLiteral = "ZodLiteral", r.ZodEnum = "ZodEnum", r.ZodEffects = "ZodEffects", r.ZodNativeEnum = "ZodNativeEnum", r.ZodOptional = "ZodOptional", r.ZodNullable = "ZodNullable", r.ZodDefault = "ZodDefault", r.ZodCatch = "ZodCatch", r.ZodPromise = "ZodPromise", r.ZodBranded = "ZodBranded", r.ZodPipeline = "ZodPipeline", r.ZodReadonly = "ZodReadonly";
+})(b || (b = {}));
+const ee = ae.create, er = pe.create;
 ie.create;
-const Le = J.create, Kt = L.create;
-Te.create;
+const Ve = Y.create, tr = L.create;
+Se.create;
 Ae.create;
 le.create;
 fe.create;
-Se.create;
+Re.create;
 ne.create;
-me.create;
-const mt = "tasks", Qt = "1.0.0", Xt = "TASK_COUNT_CHANGED", gt = "sapwiki", Re = `plugin-${gt}`, ea = Kt({
+he.create;
+const vt = "tasks", rr = "1.0.0", ar = "TASK_COUNT_CHANGED", yt = "sapwiki", Ie = `plugin-${yt}`, nr = tr({
   id: ee(),
   title: ee().min(1, "Title is required"),
   requirement: ee().optional().default(""),
   steps: ee().optional().default(""),
   tCode: ee().optional().default(""),
-  tCodes: Le(ee()).optional().default([]),
-  createdAt: Gt().default(() => Date.now()),
+  tCodes: Ve(ee()).optional().default([]),
+  createdAt: er().default(() => Date.now()),
   imageData: ee().optional(),
-  images: Le(ee()).optional().default([])
-}), Ue = Le(ea), dt = 240, ta = (a) => {
+  images: Ve(ee()).optional().default([])
+}), Fe = Ve(nr), ut = 240, sr = (r) => {
   try {
-    const e = typeof a == "string" ? a : JSON.stringify(a);
-    return e.length > dt ? `${e.slice(0, dt)}...` : e;
+    const e = typeof r == "string" ? r : JSON.stringify(r);
+    return e.length > ut ? `${e.slice(0, ut)}...` : e;
   } catch (e) {
     return `[unserializable ${String(e)}]`;
   }
-}, ut = (a) => {
-  if (typeof a != "string") return a;
+}, pt = (r) => {
+  if (typeof r != "string") return r;
   try {
-    return JSON.parse(a);
+    return JSON.parse(r);
   } catch {
-    return a;
+    return r;
   }
-}, aa = (a) => {
-  const e = ut(a);
+}, ir = (r) => {
+  const e = pt(r);
   if (Array.isArray(e))
     return { candidate: e, source: "raw" };
   if (e && typeof e == "object") {
-    const t = e, r = ["data", "value", "payload", "tasks", "cases"];
-    for (const n of r) {
-      const s = ut(t[n]);
+    const t = e, a = ["data", "value", "payload", "tasks", "cases"];
+    for (const n of a) {
+      const s = pt(t[n]);
       if (Array.isArray(s))
         return { candidate: s, source: n };
     }
   }
   return { candidate: [], source: "raw" };
-}, ra = (a) => {
-  if (!a || typeof a != "object") return a;
-  const e = { ...a }, t = Array.isArray(e.images) ? e.images.slice() : [], r = [
+}, or = (r) => {
+  if (!r || typeof r != "object") return r;
+  const e = { ...r }, t = Array.isArray(e.images) ? e.images.slice() : [], a = [
     e.imageData,
     e.image,
     e.imageBase64,
@@ -3023,78 +3108,78 @@ const mt = "tasks", Qt = "1.0.0", Xt = "TASK_COUNT_CHANGED", gt = "sapwiki", Re 
     e.imageUri,
     e.photo
   ];
-  Array.isArray(e.images) && r.push(...e.images);
-  for (const n of r)
+  Array.isArray(e.images) && a.push(...e.images);
+  for (const n of a)
     typeof n == "string" && n && !t.includes(n) && t.push(n);
   return t.length && (e.images = t, e.imageData || (e.imageData = t[0])), !e.tCode && typeof e.tcode == "string" && (e.tCode = e.tcode), !e.tCodes && Array.isArray(e.tcodes) && (e.tCodes = e.tcodes), e;
-}, na = (a) => Array.isArray(a) ? a.map((e) => ra(e)) : a, Ve = (a) => {
-  const { candidate: e, source: t } = aa(a), r = na(e), n = Ue.safeParse(r);
+}, lr = (r) => Array.isArray(r) ? r.map((e) => or(e)) : r, Me = (r) => {
+  const { candidate: e, source: t } = ir(r), a = lr(e), n = Fe.safeParse(a);
   return n.success ? { tasks: n.data, source: t, ok: !0 } : (console.error("[task-board] restore failed", n.error), { tasks: [], source: t, ok: !1 });
-}, sa = async (a) => {
+}, cr = async (r) => {
   console.info("[task-board] restore start");
   try {
-    const e = await a.storage.get(mt), { tasks: t, source: r, ok: n } = Ve(e);
+    const e = await r.storage.get(vt), { tasks: t, source: a, ok: n } = Me(e);
     return console.info("[task-board] restore payload", {
-      preview: ta(e),
-      extractedPath: r
+      preview: sr(e),
+      extractedPath: a
     }), n && console.info("[task-board] restore success", {
       count: t.length,
-      source: r
+      source: a
     }), t;
   } catch (e) {
     return console.error("[task-board] restore failed", e), [];
   }
-}, ia = async (a, e) => {
+}, dr = async (r, e) => {
   console.info(`[task-board] save triggered (count=${e.length})`);
-  const t = Ue.safeParse(e);
+  const t = Fe.safeParse(e);
   if (!t.success) {
     console.error("[task-board] save failed", t.error);
     return;
   }
   try {
-    await a.storage.save(mt, t.data, Qt);
-  } catch (r) {
-    console.error("[task-board] save failed", r);
+    await r.storage.save(vt, t.data, rr);
+  } catch (a) {
+    console.error("[task-board] save failed", a);
   }
-}, oa = (a) => ({
+}, ur = (r) => ({
   id: crypto.randomUUID ? crypto.randomUUID() : `task-${Date.now()}`,
-  title: a.title.trim(),
-  requirement: a.requirement ?? "",
-  steps: a.steps ?? "",
-  tCode: a.tCode ?? "",
-  tCodes: a.tCodes ?? [],
+  title: r.title.trim(),
+  requirement: r.requirement ?? "",
+  steps: r.steps ?? "",
+  tCode: r.tCode ?? "",
+  tCodes: r.tCodes ?? [],
   createdAt: Date.now(),
-  images: a.images ?? [],
-  imageData: a.imageData ?? (Array.isArray(a.images) && a.images.length ? a.images[0] : void 0)
-}), la = (a) => {
-  const [e, t] = D([]), [r, n] = D(!1), s = H(!1);
-  G(() => {
-    let A = !0;
+  images: r.images ?? [],
+  imageData: r.imageData ?? (Array.isArray(r.images) && r.images.length ? r.images[0] : void 0)
+}), pr = (r) => {
+  const [e, t] = Z([]), [a, n] = Z(!1), s = q(!1);
+  H(() => {
+    let R = !0;
     return (async () => {
-      const f = await sa(a);
-      A && (t(f), n(!0));
+      const j = await cr(r);
+      R && (t(j), n(!0));
     })(), () => {
-      A = !1;
+      R = !1;
     };
-  }, [a]), G(() => {
-    if (r) {
+  }, [r]), H(() => {
+    if (a) {
       if (!s.current) {
         s.current = !0;
         return;
       }
-      ia(a, e), a.eventBus.emit(Xt, { count: e.length });
+      dr(r, e), r.eventBus.emit(ar, { count: e.length });
     }
-  }, [a, r, e]);
-  const i = be((A) => {
-    t((f) => [...f, oa(A)]);
-  }, []), o = be((A, f) => {
-    t((y) => y.map((C) => C.id === A ? f(C) : C));
-  }, []), u = be((A) => {
-    t((f) => f.filter((y) => y.id !== A));
-  }, []), d = be((A) => {
-    const f = Ue.safeParse(A);
-    f.success && t(f.data);
-  }, []), v = ze(
+  }, [r, a, e]);
+  const i = _e((R) => {
+    t((j) => [...j, ur(R)]);
+  }, []), l = _e((R, j) => {
+    t((M) => M.map((B) => B.id === R ? j(B) : B));
+  }, []), u = _e((R) => {
+    t((j) => j.filter((M) => M.id !== R));
+  }, []), d = _e((R) => {
+    const j = Fe.safeParse(R);
+    j.success && t(j.data);
+  }, []), y = Ue(
     () => ({
       total: e.length
     }),
@@ -3102,113 +3187,114 @@ const mt = "tasks", Qt = "1.0.0", Xt = "TASK_COUNT_CHANGED", gt = "sapwiki", Re 
   );
   return {
     tasks: e,
-    hydrated: r,
+    hydrated: a,
     addTask: i,
-    updateTask: o,
+    updateTask: l,
     removeTask: u,
     replaceTasks: d,
-    stats: v
+    stats: y
   };
-}, ca = ({ context: a }) => {
-  const { tasks: e, hydrated: t, addTask: r, removeTask: n, updateTask: s, replaceTasks: i, stats: o } = la(a), [u, d] = D(!1), [v, A] = D([]), [f, y] = D(0), [C, I] = D(""), [j, F] = D(null), M = (k, S, R, V) => {
-    !S || !S.length || (F(k), A(S), y(R || 0), I(V || ""), d(!0));
+}, fr = ({ context: r }) => {
+  const { tasks: e, hydrated: t, addTask: a, removeTask: n, updateTask: s, replaceTasks: i, stats: l } = pr(r), [u, d] = Z(!1), [y, R] = Z([]), [j, M] = Z(0), [B, G] = Z(""), [Q, J] = Z(null), m = (I, A, O, z) => {
+    !A || !A.length || (J(I), R(A), M(O || 0), G(z || ""), d(!0));
   };
-  Ee.openViewerCallback = M, G(() => {
-    const k = (S) => {
-      const R = S?.detail;
-      !R || !R.images || M(R.taskId || "", R.images, R.index || 0, R.title || "");
+  Ce.openViewerCallback = m, H(() => {
+    const I = (A) => {
+      const O = A?.detail;
+      !O || !O.images || m(O.taskId || "", O.images, O.index || 0, O.title || "");
     };
-    return window.addEventListener("sapwiki:openViewer", k), () => window.removeEventListener("sapwiki:openViewer", k);
-  }, [M]);
-  const [Q, X] = D(""), b = H(null);
-  G(() => {
-    const k = (S) => {
-      const { tasks: R, ok: V } = Ve(S);
-      V && R.length && i(R);
+    return window.addEventListener("sapwiki:openViewer", I), () => window.removeEventListener("sapwiki:openViewer", I);
+  }, [m]);
+  const [k, C] = Z(""), h = q(null);
+  H(() => {
+    const I = (A) => {
+      const { tasks: O, ok: z } = Me(A);
+      z && O.length && i(O);
     };
-    return a.eventBus.on("SAPWIKI_IMPORT", k), () => {
-      a.eventBus.off("SAPWIKI_IMPORT", k);
+    return r.eventBus.on("SAPWIKI_IMPORT", I), () => {
+      r.eventBus.off("SAPWIKI_IMPORT", I);
     };
-  }, [a, i]);
-  const O = (k, S) => {
-    s(k, (R) => ({ ...R, ...S }));
-  }, Z = async (k) => {
-    const S = k.target.files?.[0];
-    if (k.target.value = "", !S) return;
-    const R = await S.text(), { tasks: V, ok: q } = Ve(R);
-    q && i(V);
-  }, $ = () => b.current?.click(), U = () => {
-    const k = new Blob([JSON.stringify(e, null, 2)], { type: "application/json" }), S = URL.createObjectURL(k), R = document.createElement("a");
-    R.href = S;
-    const V = /* @__PURE__ */ new Date(), q = (_e) => _e.toString().padStart(2, "0"), ge = `LocalWiki_Backup_${V.getFullYear()}${q(V.getMonth() + 1)}${q(V.getDate())}_${q(
-      V.getHours()
-    )}${q(V.getMinutes())}${q(V.getSeconds())}.json`;
-    R.download = ge, R.click(), URL.revokeObjectURL(S);
+  }, [r, i]);
+  const _ = (I, A) => {
+    s(I, (O) => ({ ...O, ...A }));
+  }, T = async (I) => {
+    const A = I.target.files?.[0];
+    if (I.target.value = "", !A) return;
+    const O = await A.text(), { tasks: z, ok: W } = Me(O);
+    W && i(z);
+  }, $ = () => h.current?.click(), D = () => {
+    const I = new Blob([JSON.stringify(e, null, 2)], { type: "application/json" }), A = URL.createObjectURL(I), O = document.createElement("a");
+    O.href = A;
+    const z = /* @__PURE__ */ new Date(), W = (be) => be.toString().padStart(2, "0"), we = `LocalWiki_Backup_${z.getFullYear()}${W(z.getMonth() + 1)}${W(z.getDate())}_${W(
+      z.getHours()
+    )}${W(z.getMinutes())}${W(z.getSeconds())}.json`;
+    O.download = we, O.click(), URL.revokeObjectURL(A);
   };
-  return /* @__PURE__ */ l.createElement("div", { className: "app", "data-theme": a.theme }, /* @__PURE__ */ l.createElement("header", { className: "hero card" }, /* @__PURE__ */ l.createElement("div", { className: "hero-copy" }, /* @__PURE__ */ l.createElement("h1", null, "Local wiki"), /* @__PURE__ */ l.createElement("p", { className: "muted" }, "Persisted locally with host storage. Import legacy backups, add notes, and keep images with each entry."), /* @__PURE__ */ l.createElement("div", { className: "chips" }, /* @__PURE__ */ l.createElement("span", { className: `chip ${t ? "chip-ok" : "chip-warn"}` }, /* @__PURE__ */ l.createElement("span", { className: "dot" }), " ", t ? "Ready" : "Restoring data..."), /* @__PURE__ */ l.createElement("span", { className: "chip soft" }, o.total, " entries"))), /* @__PURE__ */ l.createElement("div", { className: "hero-actions" }, /* @__PURE__ */ l.createElement("button", { className: "ghost", onClick: $, disabled: !t }, "Import"), /* @__PURE__ */ l.createElement("button", { onClick: U, disabled: !t || !e.length }, "Export"), /* @__PURE__ */ l.createElement("input", { ref: b, type: "file", accept: "application/json", hidden: !0, onChange: Z }), /* @__PURE__ */ l.createElement("div", { className: "header-search" }, /* @__PURE__ */ l.createElement(
+  return /* @__PURE__ */ o.createElement("div", { className: "app", "data-theme": r.theme }, /* @__PURE__ */ o.createElement("header", { className: "hero card" }, /* @__PURE__ */ o.createElement("div", { className: "hero-copy" }, /* @__PURE__ */ o.createElement("h1", null, "Local wiki"), /* @__PURE__ */ o.createElement("p", { className: "muted" }, "Persisted locally with host storage. Import legacy backups, add notes, and keep images with each entry."), /* @__PURE__ */ o.createElement("div", { className: "chips" }, /* @__PURE__ */ o.createElement("span", { className: `chip ${t ? "chip-ok" : "chip-warn"}` }, /* @__PURE__ */ o.createElement("span", { className: "dot" }), " ", t ? "Ready" : "Restoring data..."), /* @__PURE__ */ o.createElement("span", { className: "chip soft" }, l.total, " entries"))), /* @__PURE__ */ o.createElement("div", { className: "hero-actions" }, /* @__PURE__ */ o.createElement("button", { className: "ghost", onClick: $, disabled: !t }, "Import"), /* @__PURE__ */ o.createElement("button", { onClick: D, disabled: !t || !e.length }, "Export"), /* @__PURE__ */ o.createElement("input", { ref: h, type: "file", accept: "application/json", hidden: !0, onChange: T }), /* @__PURE__ */ o.createElement("div", { className: "header-search" }, /* @__PURE__ */ o.createElement(
     "input",
     {
       "aria-label": "Search entries",
       className: "search-input",
       placeholder: "Search title, description, steps, or T-code",
-      value: Q,
-      onChange: (k) => X(k.target.value)
+      value: k,
+      onChange: (I) => C(I.target.value)
     }
-  )))), /* @__PURE__ */ l.createElement("section", { className: "layout" }, /* @__PURE__ */ l.createElement("div", { className: "panel card" }, /* @__PURE__ */ l.createElement("div", { className: "panel-header" }, /* @__PURE__ */ l.createElement("div", null, /* @__PURE__ */ l.createElement("h2", null, "Add an entry"), /* @__PURE__ */ l.createElement("p", { className: "muted" }, "Quickly record SAP cases, solutions, and visuals for future reference."))), /* @__PURE__ */ l.createElement(bt, { onSubmit: r })), /* @__PURE__ */ l.createElement("div", { className: "panel card" }, /* @__PURE__ */ l.createElement("div", { className: "panel-header" }, /* @__PURE__ */ l.createElement("div", null, /* @__PURE__ */ l.createElement("h2", null, "Notes"), /* @__PURE__ */ l.createElement("p", { className: "muted" }, "Edit inline, keep evidence, and tidy up when complete."))), /* @__PURE__ */ l.createElement(
-    Ee,
+  )))), /* @__PURE__ */ o.createElement("section", { className: "layout" }, /* @__PURE__ */ o.createElement("div", { className: "panel card" }, /* @__PURE__ */ o.createElement("div", { className: "panel-header" }, /* @__PURE__ */ o.createElement("div", null, /* @__PURE__ */ o.createElement("h2", null, "Add an entry"), /* @__PURE__ */ o.createElement("p", { className: "muted" }, "Quickly record SAP cases, solutions, and visuals for future reference."))), /* @__PURE__ */ o.createElement(Et, { onSubmit: a })), /* @__PURE__ */ o.createElement("div", { className: "panel card" }, /* @__PURE__ */ o.createElement("div", { className: "panel-header" }, /* @__PURE__ */ o.createElement("div", null, /* @__PURE__ */ o.createElement("h2", null, "Notes"), /* @__PURE__ */ o.createElement("p", { className: "muted" }, "Edit inline, keep evidence, and tidy up when complete."))), /* @__PURE__ */ o.createElement(
+    Ce,
     {
-      tasks: ze(() => {
-        const k = Q.trim().toLowerCase();
-        return k ? e.filter((S) => [S.title, S.requirement || "", S.steps || "", S.tCode || "", (S.tCodes || []).join(" ")].join(" ").toLowerCase().includes(k)) : e;
-      }, [e, Q]),
+      query: k.trim(),
+      tasks: Ue(() => {
+        const I = k.trim().toLowerCase();
+        return I ? e.filter((A) => [A.title, A.requirement || "", A.steps || "", A.tCode || "", (A.tCodes || []).join(" ")].join(" ").toLowerCase().includes(I)) : e;
+      }, [e, k]),
       onDelete: n,
-      onUpdate: O
+      onUpdate: _
     }
-  ))), /* @__PURE__ */ l.createElement(
-    kt,
+  ))), /* @__PURE__ */ o.createElement(
+    Tt,
     {
       isOpen: u,
-      images: v,
-      initialIndex: f,
-      title: C,
+      images: y,
+      initialIndex: j,
+      title: B,
       onClose: () => d(!1),
-      onSaveAnnotated: (k, S) => {
-        j && (s(j, (R) => {
-          const V = Array.isArray(R.images) ? R.images.slice() : [];
-          return V[S] = k, { ...R, images: V, imageData: V[0] };
+      onSaveAnnotated: (I, A) => {
+        Q && (s(Q, (O) => {
+          const z = Array.isArray(O.images) ? O.images.slice() : [];
+          return z[A] = I, { ...O, images: z, imageData: z[0] };
         }), d(!1));
       }
     }
   ));
-}, da = "#plugin-sapwiki{--bg: #f4f6fb;--card: #ffffff;--card-strong: #0f172a;--border: #e2e8f0;--text: #0f172a;--muted: #5b6577;--primary: #0f52ba;--primary-strong: #0a3c87;--accent: #22c55e;--warn: #f59e0b;font-family:Segoe UI,system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 20%,#e5edff,transparent 45%),radial-gradient(circle at 80% 0%,#e8fff4,transparent 35%),var(--bg);min-height:100vh;overflow-x:hidden}#plugin-sapwiki .app{box-sizing:border-box;padding:12px 20px 24px;width:calc(100% - 40px);max-width:none;margin:0;display:flex;flex-direction:column;gap:12px}#plugin-sapwiki *,#plugin-sapwiki *:before,#plugin-sapwiki *:after{box-sizing:inherit}#plugin-sapwiki .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 14px 38px #0f172a14}#plugin-sapwiki .hero{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#0f172a,#153e75);color:#e2e8f0;border:none;box-shadow:0 20px 50px #0f172a47}#plugin-sapwiki .hero .muted{color:#e2e8f0d9}#plugin-sapwiki .hero h1{margin:6px 0 10px;color:#f8fafc}#plugin-sapwiki .hero-copy{max-width:640px}#plugin-sapwiki .hero-actions{display:flex;gap:10px;align-items:flex-start}#plugin-sapwiki .header-search{width:100%;margin-top:12px}#plugin-sapwiki .search-input{width:360px;max-width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit}@media (min-width: 1000px){#plugin-sapwiki .hero-actions{align-items:center}#plugin-sapwiki .header-search{margin-left:12px;margin-top:0}}#plugin-sapwiki .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:inherit;margin:0 0 4px}#plugin-sapwiki .muted{color:var(--muted);margin:0}#plugin-sapwiki .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#plugin-sapwiki .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#ffffff14;color:#f8fafc;border:1px solid rgba(255,255,255,.16);font-weight:600}#plugin-sapwiki .chip.soft{background:#e2e8f0;color:var(--text);border:1px solid transparent}#plugin-sapwiki .chip-ok{background:#22c55e29;color:#e8fff2;border-color:#22c55e52}#plugin-sapwiki .chip-warn{background:#f59e0b2e;color:#fef3c7;border-color:#f59e0b4d}#plugin-sapwiki .dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#f8fafc;box-shadow:0 0 0 4px #ffffff14}#plugin-sapwiki .layout{display:flex;gap:20px;align-items:flex-start}#plugin-sapwiki .layout>.panel:first-child{flex:0 0 30%}#plugin-sapwiki .layout>.panel:last-child{flex:1 1 70%}#plugin-sapwiki .panel{display:flex;flex-direction:column;gap:12px}#plugin-sapwiki .panel.card{border:none;box-shadow:0 10px 30px #0f172a0f}#plugin-sapwiki .panel-header h2{margin:4px 0 6px}#plugin-sapwiki .label{text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0}#plugin-sapwiki .toolbar,#plugin-sapwiki .actions{display:flex;gap:10px;align-items:center}#plugin-sapwiki button{padding:11px 16px;border-radius:12px;border:1px solid var(--primary-strong);background:var(--primary);color:#fff;font-weight:650;cursor:pointer;transition:transform .12s ease,box-shadow .16s ease,background .16s ease;box-shadow:0 8px 20px #0f52ba40}#plugin-sapwiki button:disabled{opacity:.6;cursor:not-allowed;box-shadow:none}#plugin-sapwiki button:hover:not(:disabled){transform:translateY(-1px);background:var(--primary-strong)}#plugin-sapwiki button.ghost{background:transparent;color:var(--primary-strong);border-color:var(--border);box-shadow:none}#plugin-sapwiki .hero button.ghost{color:#f8fafc;border-color:#ffffff47}#plugin-sapwiki .task-form{display:grid;gap:12px}#plugin-sapwiki .layout>.panel:first-child .task-form{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}#plugin-sapwiki .layout>.panel:first-child .task-form .steps-field{display:flex;flex-direction:column;min-height:220px}#plugin-sapwiki .layout>.panel:first-child .task-form .steps-field textarea.steps-input{min-height:220px;resize:vertical}#plugin-sapwiki .layout>.panel:last-child .task-grid{flex:1 1 auto;overflow:auto}#plugin-sapwiki .task-card{display:flex;flex-direction:column;gap:12px;min-height:220px}#plugin-sapwiki .task-card .notes-field{display:flex;flex-direction:column}#plugin-sapwiki .task-card .notes-field textarea.notes-input{min-height:270px;resize:vertical}#plugin-sapwiki .field{display:flex;flex-direction:column;gap:6px}#plugin-sapwiki .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}#plugin-sapwiki label{font-weight:600;color:var(--text)}#plugin-sapwiki input,#plugin-sapwiki textarea{width:100%;border-radius:12px;border:1px solid var(--border);padding:12px 14px;font:inherit;background:#f8fafc;transition:border .12s ease,box-shadow .12s ease}#plugin-sapwiki input:focus,#plugin-sapwiki textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px #0f52ba1f;outline:none}#plugin-sapwiki textarea{resize:vertical;min-height:100px}#plugin-sapwiki .task-grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:12px}#plugin-sapwiki .task-card h3{margin:4px 0 8px}#plugin-sapwiki .task-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}#plugin-sapwiki .tags{display:flex;flex-wrap:wrap;gap:6px}#plugin-sapwiki .tags .edit-tcodes-input{min-width:180px;max-width:420px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;font:inherit}#plugin-sapwiki .tags .edit-actions{display:inline-flex;gap:8px;align-items:center}#plugin-sapwiki .tags button.small{padding:6px 8px;border-radius:8px;font-size:13px}#plugin-sapwiki .attach-field{border:2px dashed rgba(15,23,42,.08);background:linear-gradient(180deg,#f8fafc99,#f8fafc66);padding:12px;border-radius:12px;cursor:default}#plugin-sapwiki .attach-field.drag-over{border-color:#0f52ba99;box-shadow:0 6px 18px #0f52ba14}#plugin-sapwiki .attach-hint{color:var(--muted);padding:18px 10px}#plugin-sapwiki .attach-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#plugin-sapwiki .attach-preview{position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#fff}#plugin-sapwiki .attach-preview img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block;background:#f8fafc}#plugin-sapwiki .attach-preview .remove{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#ef4444;color:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;padding:0;cursor:pointer;box-shadow:0 2px 6px #0000001f}#plugin-sapwiki .attach-preview .remove:hover{background:#dc2626;transform:translateY(-1px)}#plugin-sapwiki .pill{background:#e2e8f0;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--text);border:1px solid transparent}#plugin-sapwiki .preview{width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#f8fafc}#plugin-sapwiki .preview.clickable{cursor:pointer}#plugin-sapwiki .pv-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;z-index:9999;padding:clamp(12px,2.2vw,24px)}#plugin-sapwiki .pv-dialog{width:min(96vw,1400px);height:calc((var(--pv-vh, 1vh) * 100) - 32px);max-height:calc((var(--pv-vh, 1vh) * 100) - 32px);border-radius:16px;background:#04243a;color:#fff;border:1px solid rgba(255,255,255,.08);padding:16px;box-shadow:0 30px 60px #02102899;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}#plugin-sapwiki .pv-toolbar .pv-brush-group{margin:0 auto;display:flex;gap:8px;align-items:center}#plugin-sapwiki .pv-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}#plugin-sapwiki .pv-title{font-weight:700;color:#d1fae5}#plugin-sapwiki .pv-controls button{margin-left:8px}#plugin-sapwiki .pv-controls button.ghost{color:#fff;border-color:#ffffff0f}#plugin-sapwiki .pv-toolbar{position:relative;display:flex;gap:8px;align-items:center;margin-bottom:12px;--pv-toolbar-btn-h: 36px;justify-content:center}#plugin-sapwiki .pv-toolbar button,#plugin-sapwiki .pv-toolbar .primary,#plugin-sapwiki .pv-toolbar input[type=color]{height:var(--pv-toolbar-btn-h);min-height:var(--pv-toolbar-btn-h);display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:10px}#plugin-sapwiki .pv-toolbar button{padding:0 12px}#plugin-sapwiki .pv-toolbar input[type=color]{width:var(--pv-toolbar-btn-h);padding:0;border-radius:8px}#plugin-sapwiki .pv-toolbar input[type=range]{height:28px;margin:0 8px;align-self:center;width:340px;max-width:40vw}#plugin-sapwiki .pv-toolbar .pv-brush-group{position:static;margin:0 12px;display:flex;gap:8px;align-items:center}#plugin-sapwiki .pv-toolbar input[type=color]{-webkit-appearance:none;-moz-appearance:none;appearance:none;width:36px;height:36px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:transparent;cursor:pointer}#plugin-sapwiki .pv-toolbar input[type=color]::-webkit-color-swatch-wrapper{padding:0}#plugin-sapwiki .pv-toolbar input[type=color]::-webkit-color-swatch{border-radius:6px;border:none}#plugin-sapwiki .pv-toolbar input[type=color]::-moz-color-swatch{border-radius:6px;border:none}#plugin-sapwiki .pv-toolbar button.active{background:#22c55e29;color:#eafff0}#plugin-sapwiki .pv-toolbar .primary{background:#10b981;color:#fff}#plugin-sapwiki .pv-body{min-height:0;display:grid;place-items:center;overflow:hidden}#plugin-sapwiki .pv-image-wrap{position:relative;display:inline-block;max-width:100%;max-height:100%}#plugin-sapwiki .pv-image{display:block;width:auto;height:auto;object-fit:contain;object-position:center center;transform:none;max-width:100%;max-height:100%;border-radius:12px}#plugin-sapwiki .pv-canvas{position:absolute;left:0;top:0}#plugin-sapwiki .pv-canvas.disabled{pointer-events:none}#plugin-sapwiki .pv-canvas.draw{cursor:crosshair}#plugin-sapwiki .pv-canvas.erase{cursor:cell}@media (max-width: 860px){#plugin-sapwiki .pv-dialog{width:min(98vw,1400px);height:calc((var(--pv-vh, 1vh) * 100) - 24px);max-height:calc((var(--pv-vh, 1vh) * 100) - 24px);padding:12px;border-radius:12px}#plugin-sapwiki .pv-header{flex-direction:column;align-items:flex-start}#plugin-sapwiki .pv-controls{width:100%;display:flex;flex-wrap:wrap;gap:8px}#plugin-sapwiki .pv-controls button{margin-left:0}#plugin-sapwiki .pv-toolbar{flex-wrap:wrap}}#plugin-sapwiki .field.images .image-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}#plugin-sapwiki .field.images .image-row .attach-preview{width:140px;height:96px}#plugin-sapwiki .field.images .image-row .preview{width:100%;height:100%;max-height:none;object-fit:contain;object-position:center top}#plugin-sapwiki .empty{text-align:left;padding:16px;border-style:dashed;border-color:var(--border);background:linear-gradient(135deg,#f8fafc,#eef2ff)}@media (max-width: 900px){#plugin-sapwiki .layout{display:grid;grid-template-columns:1fr}#plugin-sapwiki .task-grid{grid-template-columns:1fr}#plugin-sapwiki .hero{align-items:flex-start}#plugin-sapwiki .hero-actions{width:100%;flex-wrap:wrap}#plugin-sapwiki button,#plugin-sapwiki button.ghost{width:auto}}", ua = "1.1.0", pa = {
-  version: ua
+}, mr = "#plugin-sapwiki{--bg: #f4f6fb;--card: #ffffff;--card-strong: #0f172a;--border: #e2e8f0;--text: #0f172a;--muted: #5b6577;--primary: #0f52ba;--primary-strong: #0a3c87;--accent: #22c55e;--warn: #f59e0b;font-family:Segoe UI,system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 20%,#e5edff,transparent 45%),radial-gradient(circle at 80% 0%,#e8fff4,transparent 35%),var(--bg);min-height:100vh;overflow-x:hidden}#plugin-sapwiki .app{box-sizing:border-box;padding:12px 20px 24px;width:calc(100% - 40px);max-width:none;margin:0;display:flex;flex-direction:column;gap:12px}#plugin-sapwiki *,#plugin-sapwiki *:before,#plugin-sapwiki *:after{box-sizing:inherit}#plugin-sapwiki .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 14px 38px #0f172a14}#plugin-sapwiki .hero{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#0f172a,#153e75);color:#e2e8f0;border:none;box-shadow:0 20px 50px #0f172a47}#plugin-sapwiki .hero .muted{color:#e2e8f0d9}#plugin-sapwiki .hero h1{margin:6px 0 10px;color:#f8fafc}#plugin-sapwiki .hero-copy{max-width:640px}#plugin-sapwiki .hero-actions{display:flex;gap:10px;align-items:flex-start}#plugin-sapwiki .header-search{width:100%;margin-top:12px}#plugin-sapwiki .search-input{width:360px;max-width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit}@media (min-width: 1000px){#plugin-sapwiki .hero-actions{align-items:center}#plugin-sapwiki .header-search{margin-left:12px;margin-top:0}}#plugin-sapwiki .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:inherit;margin:0 0 4px}#plugin-sapwiki .muted{color:var(--muted);margin:0}#plugin-sapwiki .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#plugin-sapwiki .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#ffffff14;color:#f8fafc;border:1px solid rgba(255,255,255,.16);font-weight:600}#plugin-sapwiki .chip.soft{background:#e2e8f0;color:var(--text);border:1px solid transparent}#plugin-sapwiki .chip-ok{background:#22c55e29;color:#e8fff2;border-color:#22c55e52}#plugin-sapwiki .chip-warn{background:#f59e0b2e;color:#fef3c7;border-color:#f59e0b4d}#plugin-sapwiki .dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#f8fafc;box-shadow:0 0 0 4px #ffffff14}#plugin-sapwiki .layout{display:flex;gap:20px;align-items:flex-start}#plugin-sapwiki .layout>.panel:first-child{flex:0 0 30%}#plugin-sapwiki .layout>.panel:last-child{flex:1 1 70%}#plugin-sapwiki .panel{display:flex;flex-direction:column;gap:12px}#plugin-sapwiki .panel.card{border:none;box-shadow:0 10px 30px #0f172a0f}#plugin-sapwiki .panel-header h2{margin:4px 0 6px}#plugin-sapwiki .label{text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0}#plugin-sapwiki .toolbar,#plugin-sapwiki .actions{display:flex;gap:10px;align-items:center}#plugin-sapwiki button{padding:11px 16px;border-radius:12px;border:1px solid var(--primary-strong);background:var(--primary);color:#fff;font-weight:650;cursor:pointer;transition:transform .12s ease,box-shadow .16s ease,background .16s ease;box-shadow:0 8px 20px #0f52ba40}#plugin-sapwiki button:disabled{opacity:.6;cursor:not-allowed;box-shadow:none}#plugin-sapwiki button:hover:not(:disabled){transform:translateY(-1px);background:var(--primary-strong)}#plugin-sapwiki button.ghost{background:transparent;color:var(--primary-strong);border-color:var(--border);box-shadow:none}#plugin-sapwiki .hero button.ghost{color:#f8fafc;border-color:#ffffff47}#plugin-sapwiki .task-form{display:grid;gap:12px}#plugin-sapwiki .layout>.panel:first-child .task-form{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}#plugin-sapwiki .layout>.panel:first-child .task-form .steps-field{display:flex;flex-direction:column;min-height:220px}#plugin-sapwiki .layout>.panel:first-child .task-form .steps-field textarea.steps-input{min-height:220px;resize:vertical}#plugin-sapwiki .layout>.panel:last-child .task-grid{flex:1 1 auto;overflow:auto}#plugin-sapwiki .task-card{display:flex;flex-direction:column;gap:12px;min-height:220px}#plugin-sapwiki .task-card .notes-field{display:flex;flex-direction:column}#plugin-sapwiki .task-card .notes-field textarea.notes-input{min-height:270px;resize:vertical}#plugin-sapwiki .field{display:flex;flex-direction:column;gap:6px}#plugin-sapwiki .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}#plugin-sapwiki label{font-weight:600;color:var(--text)}#plugin-sapwiki input,#plugin-sapwiki textarea{width:100%;border-radius:12px;border:1px solid var(--border);padding:12px 14px;font:inherit;background:#f8fafc;transition:border .12s ease,box-shadow .12s ease}#plugin-sapwiki input:focus,#plugin-sapwiki textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px #0f52ba1f;outline:none}#plugin-sapwiki textarea{resize:vertical;min-height:100px}#plugin-sapwiki .task-grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:12px}#plugin-sapwiki .task-card h3{margin:4px 0 8px}#plugin-sapwiki .task-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}#plugin-sapwiki .tags{display:flex;flex-wrap:wrap;gap:6px}#plugin-sapwiki .tags .edit-tcodes-input{min-width:180px;max-width:420px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;font:inherit}#plugin-sapwiki .tags .edit-actions{display:inline-flex;gap:8px;align-items:center}#plugin-sapwiki .tags button.small{padding:6px 8px;border-radius:8px;font-size:13px}#plugin-sapwiki .attach-field{border:2px dashed rgba(15,23,42,.08);background:linear-gradient(180deg,#f8fafc99,#f8fafc66);padding:12px;border-radius:12px;cursor:default}#plugin-sapwiki .attach-field.drag-over{border-color:#0f52ba99;box-shadow:0 6px 18px #0f52ba14}#plugin-sapwiki .attach-hint{color:var(--muted);padding:18px 10px}#plugin-sapwiki .attach-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#plugin-sapwiki .attach-preview{position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#fff}#plugin-sapwiki .attach-preview img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block;background:#f8fafc}#plugin-sapwiki .attach-preview .remove{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#ef4444;color:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;padding:0;cursor:pointer;box-shadow:0 2px 6px #0000001f}#plugin-sapwiki .attach-preview .remove:hover{background:#dc2626;transform:translateY(-1px)}#plugin-sapwiki .pill{background:#e2e8f0;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--text);border:1px solid transparent}#plugin-sapwiki .preview{width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#f8fafc}#plugin-sapwiki .preview.clickable{cursor:pointer}#plugin-sapwiki .pv-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;z-index:9999;padding:clamp(12px,2.2vw,24px)}#plugin-sapwiki .pv-dialog{width:min(96vw,1400px);height:calc((var(--pv-vh, 1vh) * 100) - 32px);max-height:calc((var(--pv-vh, 1vh) * 100) - 32px);border-radius:16px;background:#04243a;color:#fff;border:1px solid rgba(255,255,255,.08);padding:16px;box-shadow:0 30px 60px #02102899;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}#plugin-sapwiki .pv-toolbar .pv-brush-group{margin:0 auto;display:flex;gap:8px;align-items:center}#plugin-sapwiki .pv-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}#plugin-sapwiki .pv-title{font-weight:700;color:#d1fae5}#plugin-sapwiki .pv-controls button{margin-left:8px}#plugin-sapwiki .pv-controls button.ghost{color:#fff;border-color:#ffffff0f}#plugin-sapwiki .pv-toolbar{position:relative;display:flex;gap:8px;align-items:center;margin-bottom:12px;--pv-toolbar-btn-h: 36px;justify-content:center}#plugin-sapwiki .pv-toolbar button,#plugin-sapwiki .pv-toolbar .primary,#plugin-sapwiki .pv-toolbar input[type=color]{height:var(--pv-toolbar-btn-h);min-height:var(--pv-toolbar-btn-h);display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:10px}#plugin-sapwiki .pv-toolbar button{padding:0 12px}#plugin-sapwiki .pv-toolbar input[type=color]{width:var(--pv-toolbar-btn-h);padding:0;border-radius:8px}#plugin-sapwiki .pv-toolbar input[type=range]{height:28px;margin:0 8px;align-self:center;width:340px;max-width:40vw}#plugin-sapwiki .pv-toolbar .pv-brush-group{position:static;margin:0 12px;display:flex;gap:8px;align-items:center}#plugin-sapwiki .pv-toolbar input[type=color]{-webkit-appearance:none;-moz-appearance:none;appearance:none;width:36px;height:36px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:transparent;cursor:pointer}#plugin-sapwiki .pv-toolbar input[type=color]::-webkit-color-swatch-wrapper{padding:0}#plugin-sapwiki .pv-toolbar input[type=color]::-webkit-color-swatch{border-radius:6px;border:none}#plugin-sapwiki .pv-toolbar input[type=color]::-moz-color-swatch{border-radius:6px;border:none}#plugin-sapwiki .pv-toolbar button.active{background:#22c55e29;color:#eafff0}#plugin-sapwiki .pv-toolbar .primary{background:#10b981;color:#fff}#plugin-sapwiki .pv-body{min-height:0;display:grid;place-items:center;overflow:hidden}#plugin-sapwiki .pv-image-wrap{position:relative;display:inline-block;max-width:100%;max-height:100%}#plugin-sapwiki .pv-image{display:block;width:auto;height:auto;object-fit:contain;object-position:center center;transform:none;max-width:100%;max-height:100%;border-radius:12px}#plugin-sapwiki .pv-canvas{position:absolute;left:0;top:0}#plugin-sapwiki .pv-canvas.disabled{pointer-events:none}#plugin-sapwiki .pv-canvas.draw{cursor:crosshair}#plugin-sapwiki .pv-canvas.erase{cursor:cell}@media (max-width: 860px){#plugin-sapwiki .pv-dialog{width:min(98vw,1400px);height:calc((var(--pv-vh, 1vh) * 100) - 24px);max-height:calc((var(--pv-vh, 1vh) * 100) - 24px);padding:12px;border-radius:12px}#plugin-sapwiki .pv-header{flex-direction:column;align-items:flex-start}#plugin-sapwiki .pv-controls{width:100%;display:flex;flex-wrap:wrap;gap:8px}#plugin-sapwiki .pv-controls button{margin-left:0}#plugin-sapwiki .pv-toolbar{flex-wrap:wrap}}#plugin-sapwiki .field.images .images-head{display:flex;align-items:center;gap:10px}#plugin-sapwiki .field.images .images-label{font-weight:600;font-size:.92rem}#plugin-sapwiki .field.images .image-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}#plugin-sapwiki .field.images .image-row .attach-preview{width:140px;height:96px}#plugin-sapwiki .field.images .image-row .preview{width:100%;height:100%;max-height:none;object-fit:contain;object-position:center top}#plugin-sapwiki .empty{text-align:left;padding:16px;border-style:dashed;border-color:var(--border);background:linear-gradient(135deg,#f8fafc,#eef2ff)}@media (max-width: 900px){#plugin-sapwiki .layout{display:grid;grid-template-columns:1fr}#plugin-sapwiki .task-grid{grid-template-columns:1fr}#plugin-sapwiki .hero{align-items:flex-start}#plugin-sapwiki .hero-actions{width:100%;flex-wrap:wrap}#plugin-sapwiki button,#plugin-sapwiki button.ghost{width:auto}}#plugin-sapwiki mark.search-hit{background:#fde68a;color:inherit;padding:0 2px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#plugin-sapwiki .notes-readonly{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--border);background:#f8fafc;border-radius:10px;padding:10px 12px;min-height:72px;max-height:280px;overflow:auto;line-height:1.5}#plugin-sapwiki .notes-readonly-tall{min-height:140px}#plugin-sapwiki .confirm-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#0f172a8c;z-index:10000}#plugin-sapwiki .confirm-dialog{width:min(420px,92vw);background:var(--card);color:var(--text);border-radius:16px;border:1px solid var(--border);box-shadow:0 24px 60px #02102859;padding:20px}#plugin-sapwiki .confirm-dialog h3{margin:0 0 8px;font-size:1.05rem}#plugin-sapwiki .confirm-dialog p{margin:0;color:var(--muted);line-height:1.5}#plugin-sapwiki .confirm-thumb{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:10px;border:1px solid var(--border);background:#fff}#plugin-sapwiki .confirm-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}#plugin-sapwiki .confirm-actions .danger{background:#dc2626;border-color:#dc2626;color:#fff}#plugin-sapwiki .confirm-actions .danger:hover{background:#b91c1c;border-color:#b91c1c}", hr = "1.2.0", gr = {
+  version: hr
 };
-let oe = null, ke = null, ae = null;
-const fa = (a) => {
-  const e = a.querySelector(`#${Re}`);
+let oe = null, Ee = null, re = null;
+const vr = (r) => {
+  const e = r.querySelector(`#${Ie}`);
   if (e) return e;
   const t = document.createElement("div");
-  return t.id = Re, a.appendChild(t), t;
-}, ha = () => {
-  ae || (ae = document.createElement("style"), ae.id = `${Re}-style`, ae.textContent = da, document.head.appendChild(ae));
-}, va = {
-  id: gt,
+  return t.id = Ie, r.appendChild(t), t;
+}, yr = () => {
+  re || (re = document.createElement("style"), re.id = `${Ie}-style`, re.textContent = mr, document.head.appendChild(re));
+}, br = {
+  id: yt,
   name: "SAPWiki",
-  version: pa?.version,
-  mount(a, e) {
-    document.body.style.removeProperty("overflow"), document.documentElement.style.removeProperty("--pv-vh"), ha();
-    const t = fa(a);
-    ke = t, oe && oe.unmount(), oe = wt(t), oe.render(
-      /* @__PURE__ */ l.createElement(l.StrictMode, null, /* @__PURE__ */ l.createElement(ca, { context: e }))
+  version: gr?.version,
+  mount(r, e) {
+    document.body.style.removeProperty("overflow"), document.documentElement.style.removeProperty("--pv-vh"), yr();
+    const t = vr(r);
+    Ee = t, oe && oe.unmount(), oe = _t(t), oe.render(
+      /* @__PURE__ */ o.createElement(o.StrictMode, null, /* @__PURE__ */ o.createElement(fr, { context: e }))
     );
   },
-  unmount(a) {
-    oe && (oe.unmount(), oe = null), ke && (ke.replaceChildren(), ke = null);
-    const e = a.querySelector(`#${Re}`);
-    e && e.replaceChildren(), ae && (ae.remove(), ae = null), document.body.style.removeProperty("overflow"), document.documentElement.style.removeProperty("--pv-vh");
+  unmount(r) {
+    oe && (oe.unmount(), oe = null), Ee && (Ee.replaceChildren(), Ee = null);
+    const e = r.querySelector(`#${Ie}`);
+    e && e.replaceChildren(), re && (re.remove(), re = null), document.body.style.removeProperty("overflow"), document.documentElement.style.removeProperty("--pv-vh");
   }
 };
 export {
-  va as default
+  br as default
 };
 //# sourceMappingURL=plugin.js.map
