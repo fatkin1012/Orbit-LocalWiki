@@ -19,12 +19,15 @@ const ensureContainer = (host: HTMLElement) => {
   return shell;
 };
 
-const ensureStyles = () => {
+const ensureStyles = (host: HTMLElement) => {
   if (styleTag) return;
   styleTag = document.createElement('style');
   styleTag.id = `${PLUGIN_ROOT_ID}-style`;
   styleTag.textContent = styles;
-  document.head.appendChild(styleTag);
+  // Shadow-root plugins cannot see styles injected into document.head.
+  const root = host.getRootNode();
+  const target = root instanceof ShadowRoot ? root : document.head;
+  target.appendChild(styleTag);
 };
 
 const plugin: IPlugin = {
@@ -36,7 +39,7 @@ const plugin: IPlugin = {
     document.body.style.removeProperty('overflow');
     document.documentElement.style.removeProperty('--pv-vh');
 
-    ensureStyles();
+    ensureStyles(container);
     const target = ensureContainer(container);
     mountedContainer = target;
 
