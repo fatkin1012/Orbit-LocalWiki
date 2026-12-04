@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Task } from '../types';
 import { highlightText } from '../highlight';
 import { renderMarkdown } from '../markdown';
-import ConfirmDialog from './ConfirmDialog';
 
 export type TaskCardMode = 'active' | 'archived' | 'trash';
 
@@ -12,9 +11,9 @@ type Props = {
   query: string;
   resolveImage: (ref: string) => string;
   onUpdate: (id: string, updater: (task: Task) => Task) => void;
-  onDelete: (id: string) => void;
+  onDeleteTask: (task: Task) => void;
+  onDeleteImage: (task: Task, ref: string) => void;
   onRestore: (id: string) => void;
-  onPurge: (id: string) => void;
   onPin: (id: string) => void;
   onArchive: (id: string) => void;
   onTagClick: (tag: string) => void;
@@ -22,8 +21,6 @@ type Props = {
   onAddImages: (taskId: string, dataUrls: string[]) => Promise<void>;
   onRemoveImage: (taskId: string, ref: string) => Promise<void>;
 };
-
-type PendingDelete = { kind: 'task' } | { kind: 'image'; ref: string };
 
 const readFileAsDataURL = (file: File): Promise<string> =>
   new Promise((resolve, reject) => {
@@ -48,9 +45,9 @@ export default function TaskCard({
   query,
   resolveImage,
   onUpdate,
-  onDelete,
+  onDeleteTask,
+  onDeleteImage,
   onRestore,
-  onPurge,
   onPin,
   onArchive,
   onTagClick,
@@ -67,7 +64,6 @@ export default function TaskCard({
   const [tagsDraft, setTagsDraft] = useState((task.tags ?? []).join(', '));
   const [editingCodes, setEditingCodes] = useState(false);
   const [codesDraft, setCodesDraft] = useState('');
-  const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   const [notice, setNotice] = useState('');
   const focusRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -180,18 +176,6 @@ export default function TaskCard({
     setEditingCodes(false);
   };
 
-  const confirmDelete = async () => {
-    if (!pendingDelete) return;
-    if (pendingDelete.kind === 'image') {
-      await onRemoveImage(task.id, pendingDelete.ref);
-    } else if (mode === 'trash') {
-      onPurge(task.id);
-    } else {
-      onDelete(task.id);
-    }
-    setPendingDelete(null);
-  };
-
   const updatedLabel = formatDate(task.updatedAt ?? task.createdAt);
 
   return (
@@ -282,7 +266,7 @@ export default function TaskCard({
           {mode === 'trash' ? (
             <>
               <button type="button" className="ghost small" onClick={() => onRestore(task.id)}>Restore</button>
-              <button type="button" className="ghost small" onClick={() => setPendingDelete({ kind: 'task' })}>Delete forever</button>
+              <button type="button" className="ghost small" onClick={() => onDeleteTask(task)}>Delete forever</button>
             </>
           ) : (
             <>
@@ -300,7 +284,7 @@ export default function TaskCard({
               <button type="button" className="ghost small" onClick={() => onArchive(task.id)}>
                 {mode === 'archived' ? 'Unarchive' : 'Archive'}
               </button>
-              <button type="button" className="ghost small" onClick={() => setPendingDelete({ kind: 'task' })}>
+              <button type="button" className="ghost small" onClick={() => onDeleteTask(task)}>
                 Delete
               </button>
             </>
@@ -421,7 +405,7 @@ export default function TaskCard({
                     <button
                       type="button"
                       aria-label="Delete image"
-                      onClick={() => setPendingDelete({ kind: 'image', ref })}
+                      onClick={() => onDeleteImage(task, ref)}
                     >
                       −
                     </button>
@@ -442,30 +426,6 @@ export default function TaskCard({
         {notice ? <span className="notice">{notice}</span> : null}
       </div>
 
-      {pendingDelete && (
-        <ConfirmDialog
-          title={pendingDelete.kind === 'image' ? 'Delete this image?' : mode === 'trash' ? 'Delete forever?' : 'Move to trash?'}
-          onClose={() => setPendingDelete(null)}
-          actions={[
-            { label: 'Cancel', variant: 'ghost', onClick: () => setPendingDelete(null) },
-            {
-              label: pendingDelete.kind === 'image' ? 'Delete image' : mode === 'trash' ? 'Delete forever' : 'Move to trash',
-              variant: 'danger',
-              onClick: confirmDelete
-            }
-          ]}
-        >
-          {pendingDelete.kind === 'image' ? (
-            <p>The selected image will be permanently deleted.</p>
-          ) : mode === 'trash' ? (
-            <p>This entry will be permanently deleted. This cannot be undone.</p>
-          ) : (
-            <p>
-              「{task.title}」will be moved to trash and kept for 7 days.
-            </p>
-          )}
-        </ConfirmDialog>
-      )}
     </article>
   );
 }

@@ -9,9 +9,9 @@ type Props = {
   query: string;
   resolveImage: (ref: string) => string;
   onUpdate: (id: string, updater: (task: Task) => Task) => void;
-  onDelete: (id: string) => void;
+  onDeleteTask: (task: Task) => void;
+  onDeleteImage: (task: Task, ref: string) => void;
   onRestore: (id: string) => void;
-  onPurge: (id: string) => void;
   onPin: (id: string) => void;
   onArchive: (id: string) => void;
   onTagClick: (tag: string) => void;
