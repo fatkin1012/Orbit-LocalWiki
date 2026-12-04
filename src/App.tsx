@@ -49,6 +49,10 @@ const App = ({ context }: Props) => {
   const [toast, setToast] = useState('');
   const [importState, setImportState] = useState<{ tasks: Task[]; source: string } | null>(null);
   const [backupConfirm, setBackupConfirm] = useState<Task[] | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<
+    { task: Task; kind: 'task' } | { task: Task; kind: 'image'; ref: string } | null
+  >(null);
+
   const [viewer, setViewer] = useState<{
     taskId: string;
     images: string[];
@@ -262,6 +266,18 @@ const App = ({ context }: Props) => {
     setToast('Backup restored');
   };
 
+  const confirmPendingDelete = async () => {
+    if (!pendingDelete) return;
+    if (pendingDelete.kind === 'image') {
+      await removeImage(pendingDelete.task.id, pendingDelete.ref);
+    } else if (pendingDelete.task.deletedAt) {
+      await purgeTask(pendingDelete.task.id);
+    } else {
+      removeTask(pendingDelete.task.id);
+    }
+    setPendingDelete(null);
+  };
+
   const openViewer = (taskId: string, images: string[], index: number, title: string) => {
     if (!images.length) return;
     setViewer({ taskId, images, index, title });
@@ -435,9 +451,9 @@ const App = ({ context }: Props) => {
             query={query.trim()}
             resolveImage={resolveImage}
             onUpdate={updateTask}
-            onDelete={removeTask}
+            onDeleteTask={(target) => setPendingDelete({ task: target, kind: 'task' })}
+            onDeleteImage={(target, ref) => setPendingDelete({ task: target, kind: 'image', ref })}
             onRestore={restoreTask}
-            onPurge={purgeTask}
             onPin={togglePin}
             onArchive={toggleArchive}
             onTagClick={(tag) => setActiveTag((current) => (current === tag ? '' : tag))}
@@ -461,6 +477,40 @@ const App = ({ context }: Props) => {
           setToast('Annotated image saved as a new image');
         }}
       />
+
+      {pendingDelete ? (
+        <ConfirmDialog
+          title={
+            pendingDelete.kind === 'image'
+              ? 'Delete this image?'
+              : pendingDelete.task.deletedAt
+              ? 'Delete forever?'
+              : 'Move to trash?'
+          }
+          onClose={() => setPendingDelete(null)}
+          actions={[
+            { label: 'Cancel', variant: 'ghost', onClick: () => setPendingDelete(null) },
+            {
+              label:
+                pendingDelete.kind === 'image'
+                  ? 'Delete image'
+                  : pendingDelete.task.deletedAt
+                  ? 'Delete forever'
+                  : 'Move to trash',
+              variant: 'danger',
+              onClick: confirmPendingDelete
+            }
+          ]}
+        >
+          {pendingDelete.kind === 'image' ? (
+            <p>The selected image will be permanently deleted.</p>
+          ) : pendingDelete.task.deletedAt ? (
+            <p>This entry will be permanently deleted. This cannot be undone.</p>
+          ) : (
+            <p>「{pendingDelete.task.title}」will be moved to trash and kept for 7 days.</p>
+          )}
+        </ConfirmDialog>
+      ) : null}
 
       {importState ? (
         <ConfirmDialog
