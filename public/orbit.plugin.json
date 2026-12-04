@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "sapwiki",
+  "name": "SAPWiki",
+  "version": "2.0.0",
+  "entry": "plugin.js",
+  "styleMode": "shadow",
+  "minHostVersion": "0.4.0",
+  "permissions": {
+    "storage": true
+  }
+}

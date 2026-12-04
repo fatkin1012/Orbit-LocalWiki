@@ -245,6 +245,14 @@ export default function PictureViewer({
     }
   };
 
+  const downloadCurrent = () => {
+    if (!currentImage) return;
+    const link = document.createElement('a');
+    link.href = currentImage;
+    link.download = `image-${currentIndex + 1}.png`;
+    link.click();
+  };
+
   if (!isOpen || images.length === 0 || !currentImage) return null;
 
   return (
@@ -255,6 +263,7 @@ export default function PictureViewer({
           <div className="pv-controls">
             <button type="button" onClick={() => setCurrentIndex((p) => (p - 1 + images.length) % images.length)}>Prev</button>
             <button type="button" onClick={() => setCurrentIndex((p) => (p + 1) % images.length)}>Next</button>
+            <button type="button" onClick={downloadCurrent} className="ghost">Download</button>
             <button type="button" onClick={onClose} className="ghost">Close</button>
           </div>
         </div>
@@ -272,7 +281,7 @@ export default function PictureViewer({
 
           <button type="button" onClick={handleUndo} disabled={undoCount === 0}>Undo</button>
           <button type="button" onClick={handleClearMarks}>Clear</button>
-          <button type="button" onClick={exportAnnotatedImage} disabled={saving} className="primary">{saving ? 'Saving...' : 'Save'}</button>
+          <button type="button" onClick={exportAnnotatedImage} disabled={saving} className="primary">{saving ? 'Saving...' : 'Save as new'}</button>
         </div>
 
         <div className="pv-body">
