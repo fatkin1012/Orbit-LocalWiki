@@ -1,5 +1,5 @@
 import { IAppContext } from '@toolbox/sdk';
-import { Task, TaskListSchema, RestoreSource, STORAGE_KEY, STORAGE_VERSION } from './types';
+import { Task, TaskListSchema, RestoreSource, STORAGE_KEY, STORAGE_VERSION, BACKUP_KEY } from './types';
 
 const PREVIEW_LIMIT = 240;
 
@@ -135,5 +135,28 @@ export const saveTasks = async (context: IAppContext, tasks: Task[]): Promise<vo
     await context.storage.save(STORAGE_KEY, validated.data, STORAGE_VERSION);
   } catch (error) {
     console.error('[task-board] save failed', error);
+  }
+};
+
+
+export const saveTasksBackup = async (
+  context: IAppContext,
+  tasks: Task[]
+): Promise<void> => {
+  try {
+    await context.storage.save(BACKUP_KEY, tasks, STORAGE_VERSION);
+  } catch (error) {
+    console.error('[task-board] backup save failed', error);
+  }
+};
+
+export const loadTasksBackup = async (context: IAppContext): Promise<Task[] | null> => {
+  try {
+    const raw = await context.storage.get<unknown>(BACKUP_KEY);
+    const { tasks, ok } = coerceTasksFromUnknown(raw);
+    return ok && tasks.length ? tasks : null;
+  } catch (error) {
+    console.error('[task-board] backup load failed', error);
+    return null;
   }
 };
